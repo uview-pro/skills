@@ -3,7 +3,7 @@
 # ux-swipe-action API
 
 > 来源：`components/ux-swipe-action`（uview-pro-x v2.0.15）
-> API 指纹：`sha256:44e8870e271ab86a0f5e0fdf32d28f3e592b6c159547512ddc1ab1b2d90ac466`
+> API 指纹：`sha256:648609623e08e7de319543fe4fbdfdab6e08800b9a2514f044f3a0cd02625a1e`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only swipe-action`
 
 该组件一般用于左滑唤出操作菜单的场景，用的最多的是左滑删除操作
@@ -20,6 +20,7 @@
 | `show` | 打开或者关闭组件（默认false） | `boolean` | `false` |
 | `bg-color` / `bgColor` | 整个组件背景颜色 | `string` | `''` |
 | `vibrate-short` / `vibrateShort` | 是否使手机发生短促震动（默认false） | `boolean` | `false` |
+| `auto-close` / `autoClose` | 点击操作按钮后是否自动收起（默认true） | `boolean` | `true` |
 | `options` | 数组形式，可以配置背景颜色和文字 | `SwipeActionOption[]` | - |
 
 ## 类型定义
@@ -33,9 +34,9 @@
 
 ## 双向绑定（v-model）
 
-该组件无双向绑定。
-
-> ⚠️ `show` 为单向属性（无 `update:show` 事件），**不支持** `v-model:show`。
+| 写法 | 通道 | 说明 |
+| --- | --- | --- |
+| `v-model:show` | prop + emit（`update:show`） | `show` 属性，默认 `false` |
 
 ## 事件
 
