@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x-uts v1.1.13 ｜ 全库 API 指纹 `sha256:410ffb37f742850660a858f37229aa5a0b46e06285865ad562c93f4935d43336` ｜ 72 个组件
+> uview-pro-x-uts v1.1.13 ｜ 全库 API 指纹 `sha256:dac1011757eb10c26c455e98c1b141406aedd361354ffdbc31fb8af17de5c823` ｜ 72 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -69,7 +69,7 @@
 | [ux-no-network](./ux-no-network.md) | 监听网络状态自动显隐的无网络提示页，支持自定义图片、提示语与层级 | — | 1 |
 | [ux-notice-bar](./ux-notice-bar.md) | 该组件用于滚动通告场景，有多种模式可供选择 | — | 4 |
 | [ux-popup](./ux-popup.md) | 弹出层容器，用于展示弹窗、信息提示等内容，支持上、下、左、右和中部弹出 | `v-model:show` | 5 |
-| [ux-swipe-action](./ux-swipe-action.md) | 该组件一般用于左滑唤出操作菜单的场景，用的最多的是左滑删除操作 | — | 4 |
+| [ux-swipe-action](./ux-swipe-action.md) | 该组件一般用于左滑唤出操作菜单的场景，用的最多的是左滑删除操作 | `v-model:show` | 4 |
 | [ux-toast](./ux-toast.md) | 此组件表现形式类似uni的uni.showToastAPI，但也有不同的地方 | — | 0 |
 | [ux-top-tips](./ux-top-tips.md) | 顶部提示条，通过组件实例的 show() 弹出，支持导航栏高度适配与 z-index 定制，到时自动收起 | — | 0 |
 

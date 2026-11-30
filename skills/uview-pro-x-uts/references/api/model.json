@@ -1,6 +1,6 @@
 {
   "libVersion": "1.1.13",
-  "libHash": "sha256:410ffb37f742850660a858f37229aa5a0b46e06285865ad562c93f4935d43336",
+  "libHash": "sha256:dac1011757eb10c26c455e98c1b141406aedd361354ffdbc31fb8af17de5c823",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -14259,6 +14259,20 @@
           "descFrom": "jsdoc"
         },
         {
+          "name": "autoClose",
+          "kebab": "auto-close",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "点击操作按钮后是否自动收起（默认true）",
+          "descFrom": "jsdoc"
+        },
+        {
           "name": "options",
           "kebab": "options",
           "type": "SwipeActionOption[]",
@@ -14299,10 +14313,11 @@
         {
           "name": "show",
           "channels": [
-            "prop"
+            "prop",
+            "emit"
           ],
           "propName": "show",
-          "updateEvent": null,
+          "updateEvent": "update:show",
           "default": "false"
         }
       ],
@@ -14327,7 +14342,7 @@
         }
       ],
       "warnings": [],
-      "apiHash": "sha256:0c614a33b7a50c3ff8987801bc62b3c6d5c269d58d52fc516bb3ffe11a9ebbe2"
+      "apiHash": "sha256:5836eb8778227bc5e1a6d9ca5ea562dd8d4588329a0696b34903fae58e70985e"
     },
     "ux-swiper": {
       "name": "ux-swiper",
@@ -17958,7 +17973,7 @@
   "errors": [],
   "stats": {
     "components": 72,
-    "props": 1018,
+    "props": 1019,
     "events": 133,
     "models": 30,
     "slots": 72,
