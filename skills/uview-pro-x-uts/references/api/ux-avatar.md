@@ -2,7 +2,7 @@
 
 # ux-avatar API
 
-> 来源：`components/ux-avatar`（uview-pro-x-uts v1.1.13）
+> 来源：`components/ux-avatar`（uview-pro-x-uts v1.1.14）
 > API 指纹：`sha256:ccc98252fe79717e0e3610fd9d248e8179b2021587a607e25392dd120028f9c1`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only avatar`
 
@@ -17,7 +17,7 @@
 | `bg-color` / `bgColor` | 背景颜色 | `string` | `'transparent'` |
 | `src` | 头像路径，如加载失败，将会显示默认头像 | `string` | `''` |
 | `size` | 尺寸，large-大，default-中等，small-小，如果为数值，则单位为px，宽度等于高度 | `string \| number` | `'default'` |
-| `shape` | 头像形状（词表见 global.uts 的 Shape）：square-小圆角 4px 方形，circle-正圆；原 mode 参数，已更名 shape 与全库词表对齐（默认 circle）；直角可走 custom-style 但仅限文字/背景头像，图片头像的圆角写在内层 imgStyle，覆盖不到 | `square`｜`circle` | `'circle'` |
+| `shape` | 头像形状：square-小圆角 4px 方形，circle-正圆；直角可走 custom-style，但仅对文字/背景头像生效，图片头像的圆角需写在内层 imgStyle（默认 circle） | `square`｜`circle` | `'circle'` |
 | `text` | 文字内容 | `string` | `''` |
 | `img-mode` / `imgMode` | 图片的裁剪模型 | `ImgMode`（`aspectFit`｜`aspectFill`｜`widthFix`｜`top`｜`bottom`｜`center`｜`scaleToFill`） | `'aspectFill'` |
 | `index` | 标识符 | `string \| number` | `''` |

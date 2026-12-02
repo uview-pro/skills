@@ -1,5 +1,5 @@
 {
-  "libVersion": "2.0.15",
+  "libVersion": "2.0.16",
   "libHash": "sha256:c68c7758b944176c72523086d70fc186fad0c535a093711dfcbaa333f967038d",
   "components": {
     "ux-action-sheet": {
@@ -620,7 +620,7 @@
           "default": "'circle'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "头像形状（词表见 global.ts 的 Shape）：square-小圆角 4px 方形，circle-正圆；原 mode 参数，已更名 shape 与全库词表对齐（默认 circle）；直角可走 custom-style 但仅限文字/背景头像，图片头像的圆角写在内层 imgStyle，覆盖不到",
+          "desc": "头像形状：square-小圆角 4px 方形，circle-正圆；直角可走 custom-style，但仅对文字/背景头像生效，图片头像的圆角需写在内层 imgStyle（默认 circle）",
           "descFrom": "types"
         },
         {
@@ -6304,7 +6304,7 @@
           "default": "500",
           "defaultKind": "literal",
           "required": false,
-          "desc": "搭配fade参数的过渡时间，单位ms（默认250）",
+          "desc": "搭配fade参数的过渡时间，单位ms（默认500）",
           "descFrom": "types"
         },
         {
@@ -12642,7 +12642,7 @@
     "ux-signature": {
       "name": "ux-signature",
       "dir": "components/ux-signature",
-      "description": "基于 canvas 2D 的手写签名板，支持笔迹书写、撤销、清空与图片导出（base64 dataURL）；笔迹按落笔时的颜色与粗细保留，撤销通道按平台区分（鸿蒙重绘笔画，其它端还原像素快照）",
+      "description": "基于 canvas 2D 的手写签名板，支持笔迹书写、撤销、清空与图片导出（base64 dataURL）；笔迹按落笔时的颜色与粗细保留，撤销通道按平台区分（鸿蒙与支付宝小程序重绘笔画，其它端还原像素快照）",
       "props": [
         {
           "name": "customStyle",
@@ -15775,7 +15775,7 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "自定义根节点样式 @description 只作用于根节点；文字在子节点上且有主题色类，写在这里的 color 会被覆盖，文字颜色请用 color 属性",
+          "desc": "自定义根节点样式，只作用于根节点；文字在子节点上且有主题色类，写在这里的 color 会被覆盖，文字颜色请用 color 属性",
           "descFrom": "types"
         },
         {

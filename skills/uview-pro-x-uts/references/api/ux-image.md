@@ -2,7 +2,7 @@
 
 # ux-image API
 
-> 来源：`components/ux-image`（uview-pro-x-uts v1.1.13）
+> 来源：`components/ux-image`（uview-pro-x-uts v1.1.14）
 > API 指纹：`sha256:119930825a08183aa9653775f1182a034a05b9a3ed9bfe61cb967442df6b4dc3`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only image`
 
@@ -28,7 +28,7 @@
 | `show-error` / `showError` | 是否显示加载错误的图标或者自定义的slot（默认 true） | `boolean` | `true` |
 | `fade` | 是否需要淡入效果（默认 true） | `boolean` | `true` |
 | `webp` | 只支持网络资源，只对微信小程序有效（默认 false） | `boolean` | `false` |
-| `duration` | 搭配fade参数的过渡时间，单位ms（默认250） | `string \| number` | `500` |
+| `duration` | 搭配fade参数的过渡时间，单位ms（默认500） | `string \| number` | `500` |
 | `bg-color` / `bgColor` | 背景颜色 | `string` | `''` |
 
 ## 双向绑定（v-model）

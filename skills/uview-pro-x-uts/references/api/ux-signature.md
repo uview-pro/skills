@@ -2,11 +2,11 @@
 
 # ux-signature API
 
-> 来源：`components/ux-signature`（uview-pro-x-uts v1.1.13）
+> 来源：`components/ux-signature`（uview-pro-x-uts v1.1.14）
 > API 指纹：`sha256:d50d8f20ea0a6a623801995d1abda1950f3f6b0d1cfb0010234b9cd343bad086`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only signature`
 
-基于 canvas 2D 的手写签名板，支持笔迹书写、撤销、清空与图片导出（base64 dataURL）；笔迹按落笔时的颜色与粗细保留，撤销通道按平台区分（鸿蒙重绘笔画，其它端还原像素快照）
+基于 canvas 2D 的手写签名板，支持笔迹书写、撤销、清空与图片导出（base64 dataURL）；笔迹按落笔时的颜色与粗细保留，撤销通道按平台区分（鸿蒙与支付宝小程序重绘笔画，其它端还原像素快照）
 
 ## 属性
 

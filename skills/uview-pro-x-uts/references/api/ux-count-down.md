@@ -2,7 +2,7 @@
 
 # ux-count-down API
 
-> 来源：`components/ux-count-down`（uview-pro-x-uts v1.1.13）
+> 来源：`components/ux-count-down`（uview-pro-x-uts v1.1.14）
 > API 指纹：`sha256:6a7cd779390dc47c13731e8c4bc8906dd253d73804cb83b5bf29867757b4ab2b`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only count-down`
 

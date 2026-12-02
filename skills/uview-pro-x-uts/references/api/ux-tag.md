@@ -2,7 +2,7 @@
 
 # ux-tag API
 
-> 来源：`components/ux-tag`（uview-pro-x-uts v1.1.13）
+> 来源：`components/ux-tag`（uview-pro-x-uts v1.1.14）
 > API 指纹：`sha256:8dff74007a7b38e8e2bf15238fd1d1d288fb9db8ada0c1f1fe42fb925f514214`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only tag`
 
@@ -12,7 +12,7 @@
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `custom-style` / `customStyle` | 自定义根节点样式 | `string \| UTSJSONObject` | - |
+| `custom-style` / `customStyle` | 自定义根节点样式，只作用于根节点；文字在子节点上且有主题色类，写在这里的 color 会被覆盖，文字颜色请用 color 属性 | `string \| UTSJSONObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `type` | 主题类型 | `ThemeType`（`primary`｜`info`｜`error`｜`warning`｜`success`｜`default`） | `'primary'` |
 | `disabled` | 是否禁用 | `boolean \| string` | `false` |
