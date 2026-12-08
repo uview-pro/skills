@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x v2.0.16 ｜ 全库 API 指纹 `sha256:c68c7758b944176c72523086d70fc186fad0c535a093711dfcbaa333f967038d` ｜ 72 个组件
+> uview-pro-x v2.1.1 ｜ 全库 API 指纹 `sha256:1f85db0aee2d1ada75d503bfaebe4c7e5fd5534d6ba64534bd4aca76db541ac3` ｜ 74 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽/类型定义一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -12,6 +12,7 @@
 | 组件 | 说明 | v-model | 事件数 |
 | --- | --- | --- | --- |
 | [ux-avatar](./ux-avatar.md) | 本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用户头像展示等场所 | — | 1 |
+| [ux-avatar-group](./ux-avatar-group.md) | 把多个 ux-avatar 横向叠放：统一尺寸与形状、按比例互相压盖，超过 max 时把多余头像折叠成 +N | — | 1 |
 | [ux-badge](./ux-badge.md) | 本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用户头像展示等场所 | — | 0 |
 | [ux-button](./ux-button.md) | 以 uni-app `button` 原生组件为基础进行二次封装，内置多套主题色并可选水波纹点击效果 | — | 9 |
 | [ux-cell-group](./ux-cell-group.md) | cell单元格一般用于一组列表的情况，比如个人中心页，设置页等 | — | 0 |
@@ -38,6 +39,7 @@
 | [ux-rate](./ux-rate.md) | 该组件一般用于满意度调查，星型评分的场景 | `v-model` | 1 |
 | [ux-search](./ux-search.md) | 搜索组件，集成了常见搜索框所需功能，用户可以一键引入，开箱即用 | `v-model` | 8 |
 | [ux-select](./ux-select.md) | 由 ux-popup 从底部弹出的列选择器，支持 single-column-单列 / mutil-column-多列 / mutil-column-auto-多列联动三种模式 | `v-model` | 2 |
+| [ux-signature](./ux-signature.md) | 基于 canvas 2D 的手写签名板，支持笔迹书写、撤销、清空与图片导出（base64 dataURL） | — | 4 |
 | [ux-slider](./ux-slider.md) | 滑块选择器 | `v-model` | 3 |
 | [ux-switch](./ux-switch.md) | 选择开关一般用于只有两个选择，且只能选其一的场景 | `v-model` | 1 |
 | [ux-textarea](./ux-textarea.md) | 多行文本输入组件，支持字数统计、自动增高、清除按钮，可配合 ux-form 实现表单校验 | `v-model` | 8 |
@@ -50,6 +52,7 @@
 | [ux-count-down](./ux-count-down.md) | 该组件一般使用于某个活动的截止时间上，通过数字的变化，给用户明确的时间感受，提示用户进行某一个行为操作 | — | 2 |
 | [ux-count-to](./ux-count-to.md) | 该组件一般用于需要滚动数字到某一个值的场景，目标要求是一个递增的值 | — | 1 |
 | [ux-line-progress](./ux-line-progress.md) | 展示操作或任务的当前进度，比如上传文件，是一个线形的进度条 | — | 0 |
+| [ux-qrcode](./ux-qrcode.md) | 基于 canvas 2D 的二维码，支持自定义颜色、定位符与数据点形状、中心 logo、静区宽度与状态覆盖层 | — | 2 |
 | [ux-swiper](./ux-swiper.md) | 该组件一般用于导航轮播，广告展示等场景，可开箱即用 | — | 2 |
 
 ## 反馈
@@ -67,9 +70,10 @@
 | [ux-modal](./ux-modal.md) | 弹出模态框，常用于消息提示、消息确认、在当前页面内完成特定的交互操作 | `v-model` | 2 |
 | [ux-no-network](./ux-no-network.md) | 监听网络状态自动显隐的无网络提示页，支持自定义图片、提示语与层级 | — | 1 |
 | [ux-notice-bar](./ux-notice-bar.md) | 该组件用于滚动通告场景，有多种模式可供选择 | — | 4 |
+| [ux-popover](./ux-popover.md) | 在触发元素旁弹出菜单面板，菜单内容全部由 `#menu` 插槽自定义（组件不内置 options 渲染） | `v-model:show` | 3 |
 | [ux-popup](./ux-popup.md) | 弹出层容器，用于展示弹窗、信息提示等内容，支持上、下、左、右和中部弹出 | `v-model:show` | 5 |
 | [ux-swipe-action](./ux-swipe-action.md) | 该组件一般用于左滑唤出操作菜单的场景，用的最多的是左滑删除操作 | `v-model:show` | 4 |
-| [ux-toast](./ux-toast.md) | 此组件表现形式类似uni的uni.showToastAPI，但也有不同的地方 | — | 0 |
+| [ux-toast](./ux-toast.md) | 此组件表现形式类似 uni.showToast，但用法不同：需先挂载组件实例，再调用实例方法 show(options) 弹出、hide() 隐藏、close() 关闭 | — | 0 |
 | [ux-top-tips](./ux-top-tips.md) | 顶部提示条，通过组件实例的 show() 弹出，支持导航栏高度适配与 z-index 定制，到时自动收起 | — | 0 |
 
 ## 布局
@@ -100,7 +104,7 @@
 | [ux-step](./ux-step.md) | 步骤条子组件，搭配 ux-steps 使用 | — | 0 |
 | [ux-steps](./ux-steps.md) | 该组件一般用于完成一个任务要分几个步骤，标识目前处于第几步的场景 | — | 0 |
 | [ux-subsection](./ux-subsection.md) | 横向分段选择器，内置 button-按钮式与 subsection-选项卡式两种外观：滑动条随选中项移动（animation 控制过渡），切换后通过 change 事件回传下标 | — | 1 |
-| [ux-tabbar](./ux-tabbar.md) | 底部导航栏 | `v-model` | 1 |
+| [ux-tabbar](./ux-tabbar.md) | 自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、切换前拦截与安全区适配 | `v-model` | 1 |
 | [ux-tabs](./ux-tabs.md) | 该组件是一个 tabs 标签组件，标签多时可配置左右滑动，标签少时可禁止滑动 | — | 1 |
 
 ## 其他
@@ -111,13 +115,6 @@
 | [ux-full-screen](./ux-full-screen.md) | 用于 App 弹窗遮盖导航栏和底部 tabbar，提示新版本升级内容 | — | 0 |
 | [ux-skeleton](./ux-skeleton.md) | 骨架屏一般用于页面在请求远程数据尚未完成时，页面用灰色块预显示本来的页面结构，给用户更好的体验 | — | 0 |
 | [ux-transition](./ux-transition.md) | 进出场动画封装：CSS transition 驱动显隐过渡（uni-app x App 端不支持 @keyframes，统一走 transition + 类切换范式） | — | 8 |
-
-## 未分组
-
-| 组件 | 说明 | v-model | 事件数 |
-| --- | --- | --- | --- |
-| [ux-popover](./ux-popover.md) | 在触发元素旁弹出菜单面板，菜单内容全部由 `#menu` 插槽自定义（组件不内置 options 渲染） | `v-model:show` | 3 |
-| [ux-signature](./ux-signature.md) | 基于 canvas 2D 的手写签名板，支持笔迹书写、撤销、清空与图片导出（base64 dataURL） | — | 4 |
 
 ## 快照更新与版本升级流程
 

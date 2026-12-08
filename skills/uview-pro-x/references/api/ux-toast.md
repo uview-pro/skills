@@ -2,11 +2,11 @@
 
 # ux-toast API
 
-> 来源：`components/ux-toast`（uview-pro-x v2.0.16）
+> 来源：`components/ux-toast`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:76053ebff9b219a0116e7d198b66ff0f2ee7fa53c65dbb9296fb3b58f902951b`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only toast`
 
-此组件表现形式类似uni的uni.showToastAPI，但也有不同的地方。
+此组件表现形式类似 uni.showToast，但用法不同：需先挂载组件实例，再调用实例方法 show(options) 弹出、hide() 隐藏、close() 关闭；支持图标、显示位置与点击后跳转配置
 
 ## 属性
 
@@ -26,7 +26,7 @@
 | `params` | 跳转参数对象 | `JsonObject` | - |
 | `global` | 是否作为全局根部 toast（通常放在 App.vue 中，给 useToast() 使用） | `boolean` | `false` |
 | `page` | 是否作为页面级 toast（通常放在页面中，给 useToast({ page: true }) 使用） | `boolean \| string` | `false` |
-| `loading` | 是否为loading “常驻” | `boolean` | `false` |
+| `loading` | 是否为常驻 loading，不自动关闭（默认false） | `boolean` | `false` |
 
 ## 类型定义
 

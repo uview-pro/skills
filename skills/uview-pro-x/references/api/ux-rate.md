@@ -2,7 +2,7 @@
 
 # ux-rate API
 
-> 来源：`components/ux-rate`（uview-pro-x v2.0.16）
+> 来源：`components/ux-rate`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:baa2f88dbb3e7e0cd3be598474415c0ea8b3dd19a4af8762c8ebfebeccd122c4`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only rate`
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| JsonObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
-| `model-value` / `modelValue` | v-model双向绑定选中的星星数量 | `number \| string` | `-1` |
+| `model-value` / `modelValue` | v-model 双向绑定的星星数量，-1 表示未绑定、由 current 决定初始值 | `number \| string` | `-1` |
 | `count` | 要显示的星星数量 | `number \| string` | `5` |
 | `current` | 当前需要默认选中的星星(选中的个数) | `number \| string` | `0` |
 | `disabled` | 是否不可选中 | `boolean` | `false` |

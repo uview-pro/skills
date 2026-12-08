@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.0.16",
-  "libHash": "sha256:c68c7758b944176c72523086d70fc186fad0c535a093711dfcbaa333f967038d",
+  "libVersion": "2.1.1",
+  "libHash": "sha256:1f85db0aee2d1ada75d503bfaebe4c7e5fd5534d6ba64534bd4aca76db541ac3",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -74,7 +74,7 @@
           "default": "(): ActionSheetTips => ({ text: '', color: '', fontSize: '13px' })",
           "defaultKind": "factory",
           "required": false,
-          "desc": "顶部提示，{ text, color?, fontSize? }，默认 { text: '', color: '', fontSize: '13px' }",
+          "desc": "顶部提示，对象形式，可传 text / color / fontSize，未传字段取内置默认（文字为空、字号 13px）",
           "descFrom": "jsdoc"
         },
         {
@@ -534,7 +534,7 @@
     "ux-avatar": {
       "name": "ux-avatar",
       "dir": "components/ux-avatar",
-      "description": "本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用户头像展示等场所。",
+      "description": "本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用户头像展示等场所；放在 ux-avatar-group 内时会继承组的尺寸/形状，并按组配置自动层叠与截断。",
       "props": [
         {
           "name": "customStyle",
@@ -783,6 +783,151 @@
       },
       "apiHash": "sha256:e30fb2a4bbae8bf376f4b2adb5c54852c98a0c7f1a410f4f4aba4125c43aabf8"
     },
+    "ux-avatar-group": {
+      "name": "ux-avatar-group",
+      "dir": "components/ux-avatar-group",
+      "description": "把多个 ux-avatar 横向叠放：统一尺寸与形状、按比例互相压盖，超过 max 时把多余头像折叠成 +N。成员需直接写在默认插槽里——子头像经组上下文继承 size / shape，并按注册顺序计算重叠与截断。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "max",
+          "kebab": "max",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "最多显示几个头像，0 表示不限，超出部分折叠为 +N",
+          "descFrom": "types"
+        },
+        {
+          "name": "size",
+          "kebab": "size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'default'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "头像尺寸，large-大，default-中等，small-小，数值则单位为px；子头像未显式设置时继承",
+          "descFrom": "types"
+        },
+        {
+          "name": "shape",
+          "kebab": "shape",
+          "type": "'circle' | 'square'",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "circle",
+              "square"
+            ]
+          },
+          "default": "'circle'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "头像形状：square-小圆角 4px 方形，circle-正圆；子头像未显式设置时继承",
+          "descFrom": "types"
+        },
+        {
+          "name": "overlap",
+          "kebab": "overlap",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0.3",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "相邻头像重叠比例，取值 0~1，相对头像尺寸，0 表示不重叠",
+          "descFrom": "types"
+        },
+        {
+          "name": "collapseText",
+          "kebab": "collapse-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "折叠位文案，为空时显示 +N",
+          "descFrom": "types"
+        },
+        {
+          "name": "collapseTextSize",
+          "kebab": "collapse-text-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "折叠位文字字号，单位px；不传按头像尺寸自动缩放",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "exceed",
+          "payload": "count: number",
+          "desc": "点击折叠位时触发，回调为被折叠的头像数量"
+        }
+      ],
+      "models": [],
+      "slots": [
+        {
+          "name": "default",
+          "desc": "头像列表，放 ux-avatar"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:f5411d3d3e63bd6a86584c46d9ef96b3e7459afc5083ffebafb6c480e4f9d1bf"
+    },
     "ux-back-top": {
       "name": "ux-back-top",
       "dir": "components/ux-back-top",
@@ -830,7 +975,7 @@
           "default": "'square'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "按钮形状（词表见 global.ts 的 BackTopShape）：square-小圆角(4px，默认) | circle-正圆；直角请走 custom-style",
+          "desc": "按钮形状：square-小圆角(4px) | circle-正圆；直角请走 custom-style",
           "descFrom": "types"
         },
         {
@@ -978,7 +1123,7 @@
         {
           "name": "click",
           "payload": "",
-          "desc": ""
+          "desc": "点击返回顶部按钮时触发"
         }
       ],
       "models": [],
@@ -2946,7 +3091,7 @@
           "default": null,
           "defaultKind": "absent",
           "required": false,
-          "desc": "组件的整体大小",
+          "desc": "组件的整体大小，不传时继承 ux-checkbox-group（默认medium）",
           "descFrom": "types"
         }
       ],
@@ -3583,7 +3728,7 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "每一个item的样式",
+          "desc": "每一个折叠面板的自定义样式，对象形式",
           "descFrom": "types"
         },
         {
@@ -4797,7 +4942,7 @@
           "default": "DEFAULT_ICON_SIZE",
           "defaultKind": "literal",
           "required": false,
-          "desc": "图标的大小",
+          "desc": "图标的大小，单位px",
           "descFrom": "types"
         },
         {
@@ -5673,7 +5818,7 @@
           "default": "3",
           "defaultKind": "literal",
           "required": false,
-          "desc": "分成几列（默认2）",
+          "desc": "分成几列",
           "descFrom": "types"
         },
         {
@@ -5715,7 +5860,7 @@
           "default": "'ux-grid-item--hover'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "宫格按压时的样式类，\"none\"为无效果（默认ux-grid--hover）",
+          "desc": "宫格按压时的样式类，\"none\" 为无效果（默认ux-grid-item--hover）",
           "descFrom": "types"
         }
       ],
@@ -7681,7 +7826,7 @@
         {
           "name": "click",
           "payload": "href: string",
-          "desc": ""
+          "desc": "点击时触发，携带跳转地址 href"
         }
       ],
       "models": [],
@@ -7904,7 +8049,7 @@
           "default": "'14'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "字体大小",
+          "desc": "字体大小，单位px",
           "descFrom": "types"
         },
         {
@@ -9215,7 +9360,7 @@
           "default": "2000",
           "defaultKind": "literal",
           "required": false,
-          "desc": "滚动周期时长，单位ms（默认1000）",
+          "desc": "滚动周期时长，单位ms（默认2000）",
           "descFrom": "jsdoc"
         },
         {
@@ -9302,7 +9447,7 @@
           "default": "'9px 12px'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "内边距（默认\"9px 12px\"）",
+          "desc": "内边距，默认 9px 12px",
           "descFrom": "jsdoc"
         },
         {
@@ -9653,7 +9798,7 @@
         {
           "name": "focus",
           "payload": "",
-          "desc": ""
+          "desc": "输入框获得焦点时触发"
         },
         {
           "name": "minus",
@@ -10238,7 +10383,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "面板背景色，留空走主题白底（默认空）",
+          "desc": "面板背景色，留空走主题白底",
           "descFrom": "types"
         },
         {
@@ -10350,7 +10495,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "层级，留空取 $u.zIndex.dropdown（默认空）",
+          "desc": "层级，留空取 $u.zIndex.dropdown",
           "descFrom": "types"
         },
         {
@@ -10576,7 +10721,7 @@
           "default": "true",
           "defaultKind": "literal",
           "required": false,
-          "desc": "内部参数：true 时关闭路径由本组件回写 v-model（show 由 defineModel('show') 声明，不列入本类型）；false 时只派发 close，由父层自行回写（多层嵌套消费方沿用旧契约）",
+          "desc": "内部参数：true 时关闭动作由本组件回写 v-model，false 时只派发 close、交父层处理；业务页无需传",
           "descFrom": "types"
         },
         {
@@ -10777,7 +10922,7 @@
           "default": "false",
           "defaultKind": "literal",
           "required": false,
-          "desc": "是否开启「内容区」下拉关闭（仅 mode=bottom 有效，默认 false）。⚠️ 只管内容区这一条路径，管不到拖拽条把手：把手只要渲染出来就恒可下拉关闭 （showDragBar=true 且 closeOnSlideDown=false 时，用户仍能拖把手关掉弹窗）。推荐组合：`showDragBar=true` + `closeOnSlideDown=true`；想彻底关掉把手下拉，目前只能 `showDragBar=false`（不渲染）。该重叠属既有行为，改动会影响已接入方的使用预期，2026-09-28 决策本轮不调整",
+          "desc": "是否开启内容区下拉关闭，仅 mode=bottom 有效。只约束内容区，管不到拖拽条把手：把手一经渲染即恒可下拉关闭（show-drag-bar=true 且本项为 false 时仍能拖把手关掉弹窗）",
           "descFrom": "types"
         },
         {
@@ -10791,7 +10936,7 @@
           "default": "40",
           "defaultKind": "literal",
           "required": false,
-          "desc": "触发下拉关闭的纵向位移阈值，单位 px（把手与内容区两条路径共用同一阈值）。只有位移判定、没有速度判定，故快速轻扫若未达该位移不会关闭（手感偏「黏」），同上属既有行为",
+          "desc": "触发下拉关闭的纵向位移阈值，单位 px，把手与内容区两条路径共用；只判位移不判速度，快速轻扫未达该位移不会关闭",
           "descFrom": "types"
         },
         {
@@ -10805,7 +10950,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "内容区滚动容器 id，下拉关闭时用于判断是否已滚到顶部。⚠️ 不传时视为「已在顶部」，内容区下拉手势会被接管成关闭动作，长列表滚不动 —— 内容区自带 scroll-view 时必须传本项。另：本项只管手势归属，scroll-view 自身还必须有确定高度（父级高度受限 + flex:1），否则它被内容撑开、没有可滚的溢出，同样滚不动",
+          "desc": "内容区滚动容器 id，下拉关闭时用于判断是否已滚到顶部；不传视为已在顶部，内容区下拉手势会被接管。内容区自带 scroll-view 时必须传本项，且该 scroll-view 需有确定高度（父级高度受限 + flex:1）",
           "descFrom": "types"
         },
         {
@@ -10819,7 +10964,7 @@
           "default": "false",
           "defaultKind": "literal",
           "required": false,
-          "desc": "是否显示顶部拖拽条（仅 mode=bottom 有效），同时作为下拉关闭手势的把手。本项只是「渲染」开关，把手的可拖性不受 closeOnSlideDown 约束（见该字段说明）；命中区是整条 32px 全宽容器，不是 20x3 的横条本体",
+          "desc": "是否显示顶部拖拽条，仅 mode=bottom 有效，同时作为下拉关闭手势的把手；本项只是渲染开关，把手的可拖性不受 close-on-slide-down 约束，命中区是整条 32px 全宽容器",
           "descFrom": "types"
         },
         {
@@ -10897,6 +11042,256 @@
         "PopupMode": "'left' | 'right' | 'top' | 'bottom' | 'center'"
       },
       "apiHash": "sha256:3e4da1f93547607adc935c8946e495ed580bfcf57c5c35ecf7398955a35b0b10"
+    },
+    "ux-qrcode": {
+      "name": "ux-qrcode",
+      "dir": "components/ux-qrcode",
+      "description": "基于 canvas 2D 的二维码，支持自定义颜色、定位符与数据点形状、中心 logo、静区宽度与状态覆盖层；颜色固定走 prop 默认黑白（不跟随主题与暗黑，反色会显著降低可扫性），导出为 png 的 base64 dataURL",
+      "props": [
+        {
+          "name": "text",
+          "kebab": "text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "要编码的内容（必填，缺省按空串处理）",
+          "descFrom": "types"
+        },
+        {
+          "name": "size",
+          "kebab": "size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "160",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "组件边长（px），含静区",
+          "descFrom": "types"
+        },
+        {
+          "name": "color",
+          "kebab": "color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'#000000'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "数据点与定位符颜色",
+          "descFrom": "types"
+        },
+        {
+          "name": "bgColor",
+          "kebab": "bg-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'#ffffff'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "背景与静区颜色（同时是导出图底色）",
+          "descFrom": "types"
+        },
+        {
+          "name": "errorLevel",
+          "kebab": "error-level",
+          "type": "'L' | 'M' | 'Q' | 'H'",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "L",
+              "M",
+              "Q",
+              "H"
+            ]
+          },
+          "default": "'M'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "纠错等级",
+          "descFrom": "types"
+        },
+        {
+          "name": "logo",
+          "kebab": "logo",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "中心 logo 图片地址",
+          "descFrom": "types"
+        },
+        {
+          "name": "logoWidth",
+          "kebab": "logo-width",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "30",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "中心 logo 宽（px）",
+          "descFrom": "types"
+        },
+        {
+          "name": "logoHeight",
+          "kebab": "logo-height",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "30",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "中心 logo 高（px）",
+          "descFrom": "types"
+        },
+        {
+          "name": "padding",
+          "kebab": "padding",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "静区宽度（px），计入 size",
+          "descFrom": "types"
+        },
+        {
+          "name": "eyeShape",
+          "kebab": "eye-shape",
+          "type": "'square' | 'circle' | 'round'",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "square",
+              "circle",
+              "round"
+            ]
+          },
+          "default": "'square'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "定位符形状",
+          "descFrom": "types"
+        },
+        {
+          "name": "dotShape",
+          "kebab": "dot-shape",
+          "type": "'square' | 'circle'",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "square",
+              "circle"
+            ]
+          },
+          "default": "'square'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "数据点形状",
+          "descFrom": "types"
+        },
+        {
+          "name": "showStatus",
+          "kebab": "show-status",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否渲染状态层",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "根节点自定义类",
+          "descFrom": "types"
+        },
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "根节点自定义样式",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "complete",
+          "payload": "image: string",
+          "desc": "首次绘制成功后触发一次，回传 png 的 base64 dataURL"
+        },
+        {
+          "name": "error",
+          "payload": "errMsg: string",
+          "desc": "内容为空、超出容量或画布不可用时触发，回传错误文案"
+        }
+      ],
+      "models": [],
+      "slots": [
+        {
+          "name": "status",
+          "desc": "状态覆盖层内容，仅在 showStatus 为 true 时渲染"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "toDataURL"
+        },
+        {
+          "name": "refresh"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:4ab6bef109b1a7bf9e8b7f8a061bc3c9a233e363769518d70ab22ff0322e3584"
     },
     "ux-radio": {
       "name": "ux-radio",
@@ -11071,7 +11466,7 @@
           "default": null,
           "defaultKind": "absent",
           "required": false,
-          "desc": "组件的整体大小",
+          "desc": "组件的整体大小，不传时继承 ux-radio-group（默认medium）",
           "descFrom": "types"
         }
       ],
@@ -11341,7 +11736,7 @@
           "default": "-1",
           "defaultKind": "literal",
           "required": false,
-          "desc": "v-model双向绑定选中的星星数量",
+          "desc": "v-model 双向绑定的星星数量，-1 表示未绑定、由 current 决定初始值",
           "descFrom": "types"
         },
         {
@@ -12196,7 +12591,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "右边副标题内容",
+          "desc": "右边副标题内容，默认 '' 时显示语言包文案（中文为「更多」）",
           "descFrom": "types"
         },
         {
@@ -12316,7 +12711,7 @@
         {
           "name": "click",
           "payload": "",
-          "desc": ""
+          "desc": "组件右侧的内容被点击时触发，用于跳转\"更多\""
         }
       ],
       "models": [],
@@ -13493,7 +13888,7 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "滑块自定义样式",
+          "desc": "滑块的自定义样式，透传给滑块元素",
           "descFrom": "types"
         },
         {
@@ -13563,7 +13958,7 @@
           "default": "'top'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "起始和结束数值显示位置（默认top）",
+          "desc": "起始和结束数值的显示位置，'top' 或 'bottom'",
           "descFrom": "types"
         },
         {
@@ -13577,7 +13972,7 @@
           "default": "false",
           "defaultKind": "literal",
           "required": false,
-          "desc": "是否处于校验错误状态（由父级 form-item 联动，默认false）",
+          "desc": "是否处于校验错误状态，由父级 ux-form-item 联动",
           "descFrom": "types"
         }
       ],
@@ -13585,17 +13980,17 @@
         {
           "name": "start",
           "payload": "",
-          "desc": ""
+          "desc": "滑动开始时触发"
         },
         {
           "name": "moving",
           "payload": "",
-          "desc": ""
+          "desc": "正在滑动中触发"
         },
         {
           "name": "end",
           "payload": "",
-          "desc": ""
+          "desc": "滑动结束时触发"
         }
       ],
       "models": [
@@ -14039,7 +14434,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "页面顶部导航栏形态，与 pages.json 的 navigationStyle 对齐：default-原生导航栏（缺省）：App / 小程序内容区原点已在导航栏下方，不避让；H5 的 fixed 以视口为原点，让出导航栏高度 custom-自绘导航栏：让出状态栏 + 导航栏 none-全屏无导航栏：只让出状态栏 也可传数值，表示自绘导航栏本体高度（状态栏自动叠加） 未设置时读全局 componentProps['ux-sticky'].navbar，最终回退 default",
+          "desc": "页面顶部导航栏形态，与 pages.json 的 navigationStyle 对齐：default-原生导航栏（缺省）：App / 小程序内容区原点已在导航栏下方，不避让；H5 的 fixed 以视口为原点，让出导航栏高度 custom-自绘导航栏：让出状态栏 + 导航栏 none-全屏无导航栏：只让出状态栏 也可传数值，表示自绘导航栏本体高度（状态栏自动叠加） 默认 '' 时读全局 componentProps['ux-sticky'].navbar，最终回退 default",
           "descFrom": "types"
         },
         {
@@ -14081,7 +14476,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "吸顶时的层级，缺省取主题层级 $u.zIndex.sticky",
+          "desc": "吸顶时的层级，默认 '' 时取主题层级 $u.zIndex.sticky",
           "descFrom": "types"
         },
         {
@@ -15030,7 +15425,7 @@
           "default": "false",
           "defaultKind": "literal",
           "required": false,
-          "desc": "是否开启轻微震动反馈",
+          "desc": "切换时是否触发轻微震动反馈",
           "descFrom": "types"
         },
         {
@@ -15072,7 +15467,7 @@
           "default": "false",
           "defaultKind": "literal",
           "required": false,
-          "desc": "输入框的验证状态，用于错误时，边框是否改为红色",
+          "desc": "是否处于校验错误状态，用于错误时轨道是否改为红色",
           "descFrom": "types"
         }
       ],
@@ -15109,7 +15504,7 @@
     "ux-tabbar": {
       "name": "ux-tabbar",
       "dir": "components/ux-tabbar",
-      "description": "底部导航栏",
+      "description": "自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、切换前拦截与安全区适配；配合 hide-tab-bar 可替代原生 tabbar，选中项通过 v-model 双向绑定",
       "props": [
         {
           "name": "show",
@@ -15368,7 +15763,7 @@
         {
           "name": "change",
           "payload": "index: number",
-          "desc": ""
+          "desc": "点击导航项时触发，携带被点击项的下标"
         }
       ],
       "models": [
@@ -17023,7 +17418,7 @@
     "ux-toast": {
       "name": "ux-toast",
       "dir": "components/ux-toast",
-      "description": "此组件表现形式类似uni的uni.showToastAPI，但也有不同的地方。",
+      "description": "此组件表现形式类似 uni.showToast，但用法不同：需先挂载组件实例，再调用实例方法 show(options) 弹出、hide() 隐藏、close() 关闭；支持图标、显示位置与点击后跳转配置",
       "props": [
         {
           "name": "customStyle",
@@ -17244,7 +17639,7 @@
           "default": "false",
           "defaultKind": "literal",
           "required": false,
-          "desc": "是否为loading “常驻”",
+          "desc": "是否为常驻 loading，不自动关闭（默认false）",
           "descFrom": "types"
         }
       ],
@@ -18249,14 +18644,14 @@
   },
   "errors": [],
   "stats": {
-    "components": 72,
-    "props": 1019,
-    "events": 133,
+    "components": 74,
+    "props": 1041,
+    "events": 136,
     "models": 30,
-    "slots": 72,
-    "methods": 62,
+    "slots": 74,
+    "methods": 64,
     "warnings": 0,
-    "requested": 77
+    "requested": 79
   },
   "unresolvedRefs": []
 }

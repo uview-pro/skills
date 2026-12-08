@@ -2,7 +2,7 @@
 
 # ux-popover API
 
-> 来源：`components/ux-popover`（uview-pro-x v2.0.16）
+> 来源：`components/ux-popover`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:55e48495d233e8921c77134e1fd7dcfd72d143fbe5fbc9c385e84205bb59b805`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only popover`
 
@@ -18,7 +18,7 @@
 | `offset` | 面板与触发元素的间距，单位 px（默认 8） | `string \| number` | `8` |
 | `show-arrow` / `showArrow` | 是否显示指向触发元素的箭头（默认 true） | `boolean` | `true` |
 | `arrow-size` / `arrowSize` | 箭头边长，单位 px（默认 8） | `string \| number` | `8` |
-| `bg-color` / `bgColor` | 面板背景色，留空走主题白底（默认空） | `string` | `''` |
+| `bg-color` / `bgColor` | 面板背景色，留空走主题白底 | `string` | `''` |
 | `border-radius` / `borderRadius` | 面板圆角，单位 px，传 0 为直角（默认 8） | `string \| number` | `8` |
 | `show-border` / `showBorder` | 是否显示面板描边，默认 true：1px 描边定义边界，箭头叠在上层盖住断口，根部无接缝线 | `boolean` | `true` |
 | `show-shadow` / `showShadow` | 是否显示漫射阴影，关掉后为无投影的纯色气泡（默认 true） | `boolean` | `true` |
@@ -26,7 +26,7 @@
 | `mask-close-able` / `maskCloseAble` | 点击遮罩是否关闭面板（默认 true） | `boolean` | `true` |
 | `content-close-able` / `contentCloseAble` | 点击面板内容后是否自动关闭，插槽方案下默认交给调用方（默认 false） | `boolean` | `false` |
 | `duration` | 显隐动画时长，单位 ms（默认 200） | `string \| number` | `200` |
-| `z-index` / `zIndex` | 层级，留空取 $u.zIndex.dropdown（默认空） | `string \| number` | `''` |
+| `z-index` / `zIndex` | 层级，留空取 $u.zIndex.dropdown | `string \| number` | `''` |
 | `refresh-key` / `refreshKey` | 内容尺寸异步变化时改此值触发重新测位（默认 0） | `string \| number` | `0` |
 
 ## 类型定义

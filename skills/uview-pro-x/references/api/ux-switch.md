@@ -2,7 +2,7 @@
 
 # ux-switch API
 
-> 来源：`components/ux-switch`（uview-pro-x v2.0.16）
+> 来源：`components/ux-switch`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:e68bcf3c474b8aa3bf104e55f2ebf3ca06d2563a5f77352456deca648a2e087a`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only switch`
 
@@ -20,10 +20,10 @@
 | `active-color` / `activeColor` | 打开时的颜色 | `string` | `''` |
 | `inactive-color` / `inactiveColor` | 关闭时的颜色（默认 borderColor：亮 #dcdfe6 / 暗 #3a4251） | `string` | `''` |
 | `model-value` / `modelValue` | v-model 绑定值，开关状态值 | `boolean \| number \| string` | `false` |
-| `vibrate-short` / `vibrateShort` | 是否开启轻微震动反馈 | `boolean` | `false` |
+| `vibrate-short` / `vibrateShort` | 切换时是否触发轻微震动反馈 | `boolean` | `false` |
 | `active-value` / `activeValue` | 打开时的值 | `boolean \| number \| string` | `true` |
 | `inactive-value` / `inactiveValue` | 关闭时的值 | `boolean \| number \| string` | `false` |
-| `validate-state` / `validateState` | 输入框的验证状态，用于错误时，边框是否改为红色 | `boolean` | `false` |
+| `validate-state` / `validateState` | 是否处于校验错误状态，用于错误时轨道是否改为红色 | `boolean` | `false` |
 
 ## 类型定义
 

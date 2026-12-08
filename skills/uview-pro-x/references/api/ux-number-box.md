@@ -2,7 +2,7 @@
 
 # ux-number-box API
 
-> 来源：`components/ux-number-box`（uview-pro-x v2.0.16）
+> 来源：`components/ux-number-box`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:f5e4017cabb308c3913210ead2235a3ce25f44fbc90a1bf4073a371b69058aa1`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only number-box`
 
@@ -52,7 +52,7 @@
 | --- | --- | --- |
 | `@change` | `value: JsonObject` | 输入框内容发生变化时触发 |
 | `@blur` | `value: JsonObject` | 输入框失去焦点时触发 |
-| `@focus` | - | - |
+| `@focus` | - | 输入框获得焦点时触发 |
 | `@minus` | `value: JsonObject` | 点击减少按钮时触发 |
 | `@plus` | `value: JsonObject` | 点击增加按钮时触发 |
 

@@ -2,11 +2,11 @@
 
 # ux-avatar API
 
-> 来源：`components/ux-avatar`（uview-pro-x v2.0.16）
+> 来源：`components/ux-avatar`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:e30fb2a4bbae8bf376f4b2adb5c54852c98a0c7f1a410f4f4aba4125c43aabf8`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only avatar`
 
-本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用户头像展示等场所。
+本组件一般用于展示头像的地方，如个人中心，或者评论列表页的用户头像展示等场所；放在 ux-avatar-group 内时会继承组的尺寸/形状，并按组配置自动层叠与截断。
 
 ## 属性
 

@@ -2,7 +2,7 @@
 
 # ux-slider API
 
-> 来源：`components/ux-slider`（uview-pro-x v2.0.16）
+> 来源：`components/ux-slider`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:62fc60960952de578133894ae90be989c0c6ebac5d457ac75618d2e1a16980ea`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only slider`
 
@@ -25,13 +25,13 @@
 | `active-color` / `activeColor` | 进度条激活部分颜色 | `string` | `''` |
 | `inactive-color` / `inactiveColor` | 进度条背景颜色 | `string` | `''` |
 | `block-color` / `blockColor` | 滑块颜色 | `string` | `''` |
-| `block-style` / `blockStyle` | 滑块自定义样式 | `JsonObject` | - |
+| `block-style` / `blockStyle` | 滑块的自定义样式，透传给滑块元素 | `JsonObject` | - |
 | `disabled` | 是否禁用滑块（默认false） | `boolean` | `false` |
 | `show-value` / `showValue` | 是否显示当前数值（默认false） | `boolean` | `false` |
 | `value-position` / `valuePosition` | 数值显示位置，top-上方，bottom-下方（默认top） | `string` | `'top'` |
 | `show-edge-value` / `showEdgeValue` | 是否显示起始和结束数值（默认false） | `boolean` | `false` |
-| `edge-value-position` / `edgeValuePosition` | 起始和结束数值显示位置（默认top） | `string` | `'top'` |
-| `validate-state` / `validateState` | 是否处于校验错误状态（由父级 form-item 联动，默认false） | `boolean` | `false` |
+| `edge-value-position` / `edgeValuePosition` | 起始和结束数值的显示位置，'top' 或 'bottom' | `string` | `'top'` |
+| `validate-state` / `validateState` | 是否处于校验错误状态，由父级 ux-form-item 联动 | `boolean` | `false` |
 
 ## 类型定义
 
@@ -51,9 +51,9 @@
 
 | 事件 | 回调参数 | 说明 |
 | --- | --- | --- |
-| `@start` | - | - |
-| `@moving` | - | - |
-| `@end` | - | - |
+| `@start` | - | 滑动开始时触发 |
+| `@moving` | - | 正在滑动中触发 |
+| `@end` | - | 滑动结束时触发 |
 
 ## 插槽
 

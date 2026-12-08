@@ -2,7 +2,7 @@
 
 # ux-checkbox API
 
-> 来源：`components/ux-checkbox`（uview-pro-x v2.0.16）
+> 来源：`components/ux-checkbox`（uview-pro-x v2.1.1）
 > API 指纹：`sha256:e1cf571b7ad7a6d5a55ac937f050e59093c7a608ec2832af46defc7ddffeec92`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only checkbox`
 
@@ -24,7 +24,7 @@
 | `active-color` / `activeColor` | 选中状态下的颜色，如设置此值，将会覆盖 checkboxGroup 的 activeColor 值 | `string` | - |
 | `icon-size` / `iconSize` | 图标大小，单位px | `string \| number` | - |
 | `label-size` / `labelSize` | label 的字体大小，px 单位 | `string \| number` | `''` |
-| `size` | 组件的整体大小 | `string \| number` | - |
+| `size` | 组件的整体大小，不传时继承 ux-checkbox-group（默认medium） | `string \| number` | - |
 
 ## 类型定义
 
