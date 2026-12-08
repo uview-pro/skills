@@ -2,7 +2,7 @@
 
 # ux-back-top API
 
-> 来源：`components/ux-back-top`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-back-top`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:d7a6acb717aaa8717c47a2f173bda6026b8225884fc6ebaaba04b700725d9ffd`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only back-top`
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| UTSJSONObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
-| `shape` | 按钮形状（词表见 global.uts 的 BackTopShape）：square-小圆角(4px，默认) \| circle-正圆；直角请走 custom-style | `BackTopShape`（`square`｜`circle`） | `'square'` |
+| `shape` | 按钮形状：square-小圆角(4px) \| circle-正圆；直角请走 custom-style | `BackTopShape`（`square`｜`circle`） | `'square'` |
 | `icon` | 自定义图标 | `string` | `'arrow-upward'` |
 | `tips` | 提示文字 | `string` | `''` |
 | `duration` | 返回顶部滚动时间 | `number \| string` | `100` |
@@ -34,7 +34,7 @@
 
 | 事件 | 回调参数 | 说明 |
 | --- | --- | --- |
-| `@click` | - | - |
+| `@click` | - | 点击返回顶部按钮时触发 |
 
 ## 插槽
 

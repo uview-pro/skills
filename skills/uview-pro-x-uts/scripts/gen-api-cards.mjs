@@ -35,10 +35,10 @@ const GEN_BY = 'scripts/gen-api-cards.mjs';
  * 未收录的新组件落入「未分组」，保证扩展库时生成不会漏组件。
  */
 const GROUPS = [
-    ['基础', ['ux-icon', 'ux-image', 'ux-button', 'ux-cell-item', 'ux-cell-group', 'ux-badge', 'ux-tag', 'ux-text', 'ux-avatar']],
+    ['基础', ['ux-icon', 'ux-image', 'ux-button', 'ux-cell-item', 'ux-cell-group', 'ux-badge', 'ux-tag', 'ux-text', 'ux-avatar', 'ux-avatar-group']],
     ['表单', ['ux-form', 'ux-form-item', 'ux-input', 'ux-textarea', 'ux-select', 'ux-picker', 'ux-rate', 'ux-search', 'ux-number-box', 'ux-checkbox', 'ux-checkbox-group', 'ux-radio', 'ux-radio-group', 'ux-switch', 'ux-slider', 'ux-signature', 'ux-keyboard']],
-    ['数据展示', ['ux-line-progress', 'ux-circle-progress', 'ux-count-to', 'ux-count-down', 'ux-swiper']],
-    ['反馈', ['ux-action-sheet', 'ux-toast', 'ux-notice-bar', 'ux-collapse', 'ux-collapse-item', 'ux-popup', 'ux-swipe-action', 'ux-modal', 'ux-mask', 'ux-loading', 'ux-loadmore', 'ux-empty', 'ux-no-network', 'ux-alert-tips', 'ux-top-tips']],
+    ['数据展示', ['ux-line-progress', 'ux-circle-progress', 'ux-count-to', 'ux-count-down', 'ux-swiper', 'ux-qrcode']],
+    ['反馈', ['ux-action-sheet', 'ux-toast', 'ux-notice-bar', 'ux-collapse', 'ux-collapse-item', 'ux-popup', 'ux-popover', 'ux-swipe-action', 'ux-modal', 'ux-mask', 'ux-loading', 'ux-loadmore', 'ux-empty', 'ux-no-network', 'ux-alert-tips', 'ux-top-tips']],
     ['布局', ['ux-line', 'ux-card', 'ux-grid', 'ux-grid-item', 'ux-divider', 'ux-row', 'ux-col', 'ux-section', 'ux-sticky', 'ux-gap', 'ux-safe-bottom', 'ux-status-bar']],
     ['导航', ['ux-tabbar', 'ux-back-top', 'ux-navbar', 'ux-tabs', 'ux-subsection', 'ux-steps', 'ux-step', 'ux-link', 'ux-pagination']],
     ['其他', ['ux-transition', 'ux-skeleton', 'ux-config-provider', 'ux-full-screen']],

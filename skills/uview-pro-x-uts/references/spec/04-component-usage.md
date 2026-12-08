@@ -35,6 +35,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-tag` | 标签 |
 | `ux-text` | 文本（增强省略等能力） |
 | `ux-avatar` | 头像 |
+| `ux-avatar-group` | 头像组（多个 ux-avatar 叠放，超过 `max` 折叠为 +N） |
 
 ### 表单
 
@@ -64,6 +65,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-count-to` | 数字滚动 |
 | `ux-count-down` | 倒计时 |
 | `ux-swiper` | 轮播图 |
+| `ux-qrcode` | 二维码（颜色/定位符与数据点形状/中心 logo/纠错等级/静区/状态覆盖层，事件回传 png base64） |
 
 ### 反馈
 

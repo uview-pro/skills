@@ -2,7 +2,7 @@
 
 # ux-link API
 
-> 来源：`components/ux-link`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-link`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:239dba22a97bdb4fbacebc95ce9a9d6186968e0cf84c1243498591d04e4a736f`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only link`
 
@@ -31,7 +31,7 @@
 
 | 事件 | 回调参数 | 说明 |
 | --- | --- | --- |
-| `@click` | `href: string` | - |
+| `@click` | `href: string` | 点击时触发，携带跳转地址 href |
 
 ## 插槽
 

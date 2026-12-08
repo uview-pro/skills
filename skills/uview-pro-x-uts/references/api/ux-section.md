@@ -2,7 +2,7 @@
 
 # ux-section API
 
-> 来源：`components/ux-section`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-section`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:7966590f58dfa7692de4c89a117a1024a9e23328c73bc9ea4ed8c74d03936e8b`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only section`
 
@@ -15,7 +15,7 @@
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| UTSJSONObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `title` | 标题信息 | `string` | `''` |
-| `sub-title` / `subTitle` | 右边副标题内容 | `string` | `''` |
+| `sub-title` / `subTitle` | 右边副标题内容，默认 '' 时显示语言包文案（中文为「更多」） | `string` | `''` |
 | `right` | 是否显示右边的内容 | `boolean` | `true` |
 | `font-size` / `fontSize` | 主标题的字体大小 | `string \| number` | `DEFAULT_FONT_SIZE` |
 | `bold` | 主标题是否加粗 | `boolean` | `true` |
@@ -33,7 +33,7 @@
 
 | 事件 | 回调参数 | 说明 |
 | --- | --- | --- |
-| `@click` | - | - |
+| `@click` | - | 组件右侧的内容被点击时触发，用于跳转"更多" |
 
 ## 插槽
 

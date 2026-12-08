@@ -2,7 +2,7 @@
 
 # ux-swipe-action API
 
-> 来源：`components/ux-swipe-action`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-swipe-action`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:5836eb8778227bc5e1a6d9ca5ea562dd8d4588329a0696b34903fae58e70985e`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only swipe-action`
 

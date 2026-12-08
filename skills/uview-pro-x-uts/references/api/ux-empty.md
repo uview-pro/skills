@@ -2,7 +2,7 @@
 
 # ux-empty API
 
-> 来源：`components/ux-empty`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-empty`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:37ece224aff79400c9c0839168e3f75c9c1f53e44448451c00e4015d9ea01a42`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only empty`
 
@@ -18,7 +18,7 @@
 | `text` | 提示文字 | `string` | `''` |
 | `color` | 文字颜色 | `string` | `''` |
 | `icon-color` / `iconColor` | 图标的颜色 | `string` | `''` |
-| `icon-size` / `iconSize` | 图标的大小 | `string \| number` | `DEFAULT_ICON_SIZE` |
+| `icon-size` / `iconSize` | 图标的大小，单位px | `string \| number` | `DEFAULT_ICON_SIZE` |
 | `font-size` / `fontSize` | 文字大小，单位px | `string \| number` | `DEFAULT_FONT_SIZE` |
 | `mode` | 选择预置的图标类型 | `EmptyMode`（`cart`｜`page`｜`search`｜`address`｜`wifi`｜`order`｜`coupon`｜`favor`｜`permission`｜`history`｜`news`｜`message`｜`list`｜`data`） | `'data'` |
 | `img-width` / `imgWidth` | 图标宽度，单位px | `string \| number` | `60` |

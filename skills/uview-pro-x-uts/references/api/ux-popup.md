@@ -2,7 +2,7 @@
 
 # ux-popup API
 
-> 来源：`components/ux-popup`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-popup`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:624e6906426589a693dfb451369f301a3cff69c362cb61f1e85905b618bbe4a0`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only popup`
 
@@ -21,7 +21,7 @@
 | `safe-area-inset-bottom` / `safeAreaInsetBottom` | 是否开启底部安全区适配（默认 true）。只在弹窗下沿贴屏幕底时生效：mode=bottom\|left\|right | `boolean` | `true` |
 | `safe-area-inset-top` / `safeAreaInsetTop` | 是否开启顶部安全区适配（默认 true）。只在弹窗上沿贴屏幕顶时生效：mode=top\|left\|right；自定义导航栏隐藏原生导航栏时需避让状态栏（避让量取 statusBarHeight，不是 safeAreaInsets.top） | `boolean` | `true` |
 | `mask-close-able` / `maskCloseAble` | 是否可以通过点击遮罩进行关闭 | `boolean` | `true` |
-| `popup` | 内部参数：true 时关闭路径由本组件回写 v-model（show 由 defineModel('show') 声明，不列入本类型）；false 时只派发 close，由父层自行回写（多层嵌套消费方沿用旧契约） | `boolean` | `true` |
+| `popup` | 内部参数：true 时关闭动作由本组件回写 v-model，false 时只派发 close、交父层处理；业务页无需传 | `boolean` | `true` |
 | `border-radius` / `borderRadius` | 圆角值 | `string \| number` | `0` |
 | `z-index` / `zIndex` | 弹窗 z-index | `string \| number` | `''` |
 | `closeable` | 是否显示关闭图标 | `boolean` | `false` |
@@ -35,10 +35,10 @@
 | `bg-color` / `bgColor` | 弹窗背景色，留空走主题变量 $u-bg-white | `string` | `''` |
 | `mask-custom-style` / `maskCustomStyle` | 遮罩自定义样式 | `UTSJSONObject` | - |
 | `duration` | 动画时长，单位 ms | `string \| number` | `300` |
-| `close-on-slide-down` / `closeOnSlideDown` | 是否开启「内容区」下拉关闭（仅 mode=bottom 有效，默认 false）。⚠️ 只管内容区这一条路径，管不到拖拽条把手：把手只要渲染出来就恒可下拉关闭 （showDragBar=true 且 closeOnSlideDown=false 时，用户仍能拖把手关掉弹窗）。推荐组合：`showDragBar=true` + `closeOnSlideDown=true`；想彻底关掉把手下拉，目前只能 `showDragBar=false`（不渲染）。该重叠属既有行为，改动会影响已接入方的使用预期，2026-09-28 决策本轮不调整 | `boolean` | `false` |
-| `slide-down-threshold` / `slideDownThreshold` | 触发下拉关闭的纵向位移阈值，单位 px（把手与内容区两条路径共用同一阈值）。只有位移判定、没有速度判定，故快速轻扫若未达该位移不会关闭（手感偏「黏」），同上属既有行为 | `number` | `40` |
-| `scroll-id` / `scrollId` | 内容区滚动容器 id，下拉关闭时用于判断是否已滚到顶部。⚠️ 不传时视为「已在顶部」，内容区下拉手势会被接管成关闭动作，长列表滚不动 —— 内容区自带 scroll-view 时必须传本项。另：本项只管手势归属，scroll-view 自身还必须有确定高度（父级高度受限 + flex:1），否则它被内容撑开、没有可滚的溢出，同样滚不动 | `string` | `''` |
-| `show-drag-bar` / `showDragBar` | 是否显示顶部拖拽条（仅 mode=bottom 有效），同时作为下拉关闭手势的把手。本项只是「渲染」开关，把手的可拖性不受 closeOnSlideDown 约束（见该字段说明）；命中区是整条 32px 全宽容器，不是 20x3 的横条本体 | `boolean` | `false` |
+| `close-on-slide-down` / `closeOnSlideDown` | 是否开启内容区下拉关闭，仅 mode=bottom 有效。只约束内容区，管不到拖拽条把手：把手一经渲染即恒可下拉关闭（show-drag-bar=true 且本项为 false 时仍能拖把手关掉弹窗） | `boolean` | `false` |
+| `slide-down-threshold` / `slideDownThreshold` | 触发下拉关闭的纵向位移阈值，单位 px，把手与内容区两条路径共用；只判位移不判速度，快速轻扫未达该位移不会关闭 | `number` | `40` |
+| `scroll-id` / `scrollId` | 内容区滚动容器 id，下拉关闭时用于判断是否已滚到顶部；不传视为已在顶部，内容区下拉手势会被接管。内容区自带 scroll-view 时必须传本项，且该 scroll-view 需有确定高度（父级高度受限 + flex:1） | `string` | `''` |
+| `show-drag-bar` / `showDragBar` | 是否显示顶部拖拽条，仅 mode=bottom 有效，同时作为下拉关闭手势的把手；本项只是渲染开关，把手的可拖性不受 close-on-slide-down 约束，命中区是整条 32px 全宽容器 | `boolean` | `false` |
 | `before-close` / `beforeClose` | 关闭前拦截器：返回 false 或 Promise&lt;false&gt; 时取消关闭 | `BeforeChangeInterceptor` | - |
 
 ## 双向绑定（v-model）

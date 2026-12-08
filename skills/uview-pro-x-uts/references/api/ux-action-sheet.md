@@ -2,7 +2,7 @@
 
 # ux-action-sheet API
 
-> 来源：`components/ux-action-sheet`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-action-sheet`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:14bc472b103aeb1d29443765514655a1451fc21f34ab2c2effba085c77669ac3`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only action-sheet`
 
@@ -16,7 +16,7 @@
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `mask-close-able` / `maskCloseAble` | 是否允许点击遮罩关闭，默认 true | `boolean` | `true` |
 | `list` | 菜单项数组，每项 { text, subText?, color?, fontSize?, disabled? }，默认 [] | `ActionSheetItem[]` | - |
-| `tips` | 顶部提示，{ text, color?, fontSize? }，默认 { text: '', color: '', fontSize: '13px' } | `ActionSheetTips` | - |
+| `tips` | 顶部提示，对象形式，可传 text / color / fontSize，未传字段取内置默认（文字为空、字号 13px） | `ActionSheetTips` | - |
 | `cancel-btn` / `cancelBtn` | 是否显示取消按钮，默认 true | `boolean` | `true` |
 | `safe-area-inset-bottom` / `safeAreaInsetBottom` | 是否开启底部安全区适配，默认 true | `boolean` | `true` |
 | `model-value` / `modelValue` | v-model 控制弹出与收起，默认 false | `boolean` | `false` |

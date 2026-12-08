@@ -2,7 +2,7 @@
 
 # ux-collapse API
 
-> 来源：`components/ux-collapse`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-collapse`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:ee8cf20e5cb24730f4a8a6a0ce40d747e013f1e969f9de62181fd55786bb0257`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only collapse`
 
@@ -17,7 +17,7 @@
 | `accordion` | 是否手风琴模式（默认true） | `boolean` | `true` |
 | `head-style` / `headStyle` | 头部的样式 | `UTSJSONObject` | - |
 | `body-style` / `bodyStyle` | 主体的样式 | `UTSJSONObject` | - |
-| `item-style` / `itemStyle` | 每一个item的样式 | `UTSJSONObject` | - |
+| `item-style` / `itemStyle` | 每一个折叠面板的自定义样式，对象形式 | `UTSJSONObject` | - |
 | `arrow` | 是否显示右侧的箭头（默认true） | `boolean` | `true` |
 | `arrow-color` / `arrowColor` | 箭头的颜色 | `string` | `''` |
 | `hover-class` / `hoverClass` | 标题部分按压时的样式类，"none"为无效果 | `string` | `'ux-collapse--hover'` |

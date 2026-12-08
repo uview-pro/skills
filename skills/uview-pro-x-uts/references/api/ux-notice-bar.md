@@ -2,7 +2,7 @@
 
 # ux-notice-bar API
 
-> 来源：`components/ux-notice-bar`（uview-pro-x-uts v1.1.14）
+> 来源：`components/ux-notice-bar`（uview-pro-x-uts v1.2.1）
 > API 指纹：`sha256:a13a12c98d40408deeb6bb2dc0405fafcd6db3dec46e23c14913639b3935bcb2`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only notice-bar`
 
@@ -26,13 +26,13 @@
 | `mode` | 滚动模式（默认horizontal） | `Direction`（`horizontal`｜`vertical`） | `'horizontal'` |
 | `show` | 是否显示（默认true） | `boolean` | `true` |
 | `font-size` / `fontSize` | 字体大小，单位px（默认14） | `number \| string` | `14` |
-| `duration` | 滚动周期时长，单位ms（默认1000） | `number \| string` | `2000` |
+| `duration` | 滚动周期时长，单位ms（默认2000） | `number \| string` | `2000` |
 | `speed` | 水平滚动速度，单位px（默认80） | `number \| string` | `80` |
 | `is-circular` / `isCircular` | 是否水平衔接滚动（默认true） | `boolean` | `true` |
 | `play-state` / `playState` | 播放状态（默认play） | `PlayState`（`play`｜`paused`） | `'play'` |
 | `disable-touch` / `disableTouch` | 是否禁止手动滑动切换（默认true） | `boolean` | `true` |
 | `border-radius` / `borderRadius` | 圆角（默认0） | `number \| string` | `0` |
-| `padding` | 内边距（默认"9px 12px"） | `number \| string` | `'9px 12px'` |
+| `padding` | 内边距，默认 9px 12px | `number \| string` | `'9px 12px'` |
 | `no-list-hidden` / `noListHidden` | 列表为空时是否隐藏（默认true） | `boolean` | `true` |
 
 ## 双向绑定（v-model）
