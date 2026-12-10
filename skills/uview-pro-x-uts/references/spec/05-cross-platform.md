@@ -77,6 +77,8 @@ flex: 1;
 | 18 | custom-class 样式 | 写在 scoped 样式中 | 写非 scoped 页面样式，确保命中组件内部节点 |
 | 19 | 横向滚动 | 横向 `<scroll-view direction="horizontal">` 只写 `direction` 就以为能滚（App 端内容主轴默认 column，唯一子内容被拉成可视宽） | 滚动模式下给 scroll-view 补 `/* #ifdef APP */ flex-direction: row`，内容层再补 `flex-shrink: 0`；非滚动模式**不要**加（那里靠 `width: 100%` 均分） |
 | 20 | 原生组件配色 | 直接依赖 `picker-view` 自带的蒙层/指示器颜色（小程序、App 跟系统深色模式，H5 写死白色，均不跟应用主题） | 用 `mask-style` / `indicator-style` 按 `$u.color.*` 内联接管：MP+H5 可叠两层渐变；App 的 `background-image` 只支持单层三参数渐变，上下蒙层拆到 `mask-top-style` / `mask-bottom-style`，指示器还要 `background-color: transparent` 清掉自带高亮底色 |
+| 21 | 点击事件 | `@tap` | `@click` / `@click.stop`（部分小程序端 tap 与 click 并存，一次点击派发两次） |
+| 22 | 平台能力缺失 | 互补宏 `#ifdef A \|\| B` / `#ifndef A \|\| B` 二分，无能力分支静默 `return` | 「平台分支置顶 + `return`」隔离；无能力分支必须回传失败事件（如 `choose-fail`），选择类入口加防重入锁在 `complete` 解锁 |
 
 ## 症状 → 修法速查
 
@@ -104,6 +106,8 @@ flex: 1;
 | 全项目 `$u-xxx` SCSS 变量编译报错 | `uni.scss` 未接入主题变量 | 加密版把 `theme.scss` 的 `$u-*` 变量块复制进 `uni.scss`；源码版追加 `@import '@/uni_modules/uview-pro-x-uts/theme.scss';`（见 `spec/01`） |
 | H5 底部出现两条导航栏 | 原生 tabBar 与自绘 `ux-tabbar` 同时显示 | 检查 pages.json 的 tabBar 配置，二者只保留一种方案 |
 | 图标不显示 | `name` 传了不存在的图标名 | 使用内置图标名 |
+| 支付宝小程序点一次选择弹两次面板 / 点了完全没反应 | 互补宏在支付宝端同时成立；无能力分支静默 `return` | 平台分支置顶 `return` + 防重入锁 + `choose-fail` 文案（见红线 21–22） |
+| 上传中再选文件没反应、新项卡在待传 | 用批次锁判定忙碌，单文件重试与父层替换 v-model 时失真 | 按数据事实判定：列表里存在 `status === 'uploading'` 即忙 |
 
 ## 平台差异提醒
 

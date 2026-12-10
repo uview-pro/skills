@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x v2.1.1 ｜ 全库 API 指纹 `sha256:1f85db0aee2d1ada75d503bfaebe4c7e5fd5534d6ba64534bd4aca76db541ac3` ｜ 74 个组件
+> uview-pro-x v2.1.6 ｜ 全库 API 指纹 `sha256:1f8f21ca7b3251033f5db0deff83b03fe0ef6d2742f5ffa5c46e02a23d94ee12` ｜ 75 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽/类型定义一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -115,6 +115,12 @@
 | [ux-full-screen](./ux-full-screen.md) | 用于 App 弹窗遮盖导航栏和底部 tabbar，提示新版本升级内容 | — | 0 |
 | [ux-skeleton](./ux-skeleton.md) | 骨架屏一般用于页面在请求远程数据尚未完成时，页面用灰色块预显示本来的页面结构，给用户更好的体验 | — | 0 |
 | [ux-transition](./ux-transition.md) | 进出场动画封装：CSS transition 驱动显隐过渡（uni-app x App 端不支持 @keyframes，统一走 transition + 类切换范式） | — | 8 |
+
+## 未分组
+
+| 组件 | 说明 | v-model | 事件数 |
+| --- | --- | --- | --- |
+| [ux-upload](./ux-upload.md) | 支持图片/视频/媒体/文件选择、网格与列表两种展示、自动或手动上传、进度回显、失败重试、删除与预览 | `v-model` | 8 |
 
 ## 快照更新与版本升级流程
 

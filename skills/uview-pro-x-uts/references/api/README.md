@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x-uts v1.2.1 ｜ 全库 API 指纹 `sha256:a9f3c55a17acceb704f25421ac7b9f84ae85e16aca1848045e22f5df65bda54a` ｜ 74 个组件
+> uview-pro-x-uts v1.2.6 ｜ 全库 API 指纹 `sha256:512bf6bb909aedc3ed38b9661d393310013fa68c345d398c21e4ba0df465fe4c` ｜ 75 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -43,6 +43,7 @@
 | [ux-slider](./ux-slider.md) | 滑块选择器 | `v-model` | 3 |
 | [ux-switch](./ux-switch.md) | 选择开关一般用于只有两个选择，且只能选其一的场景 | `v-model` | 1 |
 | [ux-textarea](./ux-textarea.md) | 多行文本输入组件，支持字数统计、自动增高、清除按钮，可配合 ux-form 实现表单校验 | `v-model` | 8 |
+| [ux-upload](./ux-upload.md) | 支持图片/视频/媒体/文件选择、网格与列表两种展示、自动或手动上传、进度回显、失败重试、删除与预览 | `v-model` | 8 |
 
 ## 数据展示
 

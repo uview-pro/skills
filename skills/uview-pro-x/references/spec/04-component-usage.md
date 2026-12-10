@@ -54,6 +54,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-switch` | 开关 |
 | `ux-slider` | 滑块 |
 | `ux-signature` | 签名板（canvas 手写/撤销/清空/图片导出，可叠书写格与描红） |
+| `ux-upload` | 上传（`accept` 选图片/视频/媒体/文件，网格与列表两种模式，进度/重试/删除/预览与 before 钩子） |
 | `ux-keyboard` | 键盘（`mode` 切 number / card / car，内部分派给数字与车牌键盘子件） |
 
 ### 数据展示

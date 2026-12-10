@@ -25,11 +25,8 @@ dist
 deploy.sh
 plan.md
 mcp.json
-skills/migrate-component/
-skills/component-writer/
-skills/component-writer-ts/
-skills/uniappx-crash-triage/
-skills/article-studio/
-skills/gzh-design/
-skills/humanizer-zh/
-skills/starter-cleanup/
+skills/*
+!skills/uni-app
+!skills/uview-pro
+!skills/uview-pro-x
+!skills/uview-pro-x-uts

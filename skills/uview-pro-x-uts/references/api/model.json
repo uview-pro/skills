@@ -1,6 +1,6 @@
 {
-  "libVersion": "1.2.1",
-  "libHash": "sha256:a9f3c55a17acceb704f25421ac7b9f84ae85e16aca1848045e22f5df65bda54a",
+  "libVersion": "1.2.6",
+  "libHash": "sha256:512bf6bb909aedc3ed38b9661d393310013fa68c345d398c21e4ba0df465fe4c",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -17653,6 +17653,559 @@
       "methods": [],
       "warnings": [],
       "apiHash": "sha256:c40835ab0426a106081d122ab0a83faba9236757e44afe2fbbb7cd5cfb42d5b0"
+    },
+    "ux-upload": {
+      "name": "ux-upload",
+      "dir": "components/ux-upload",
+      "description": "支持图片/视频/媒体/文件选择、网格与列表两种展示、自动或手动上传、进度回显、失败重试、删除与预览；组件内不做任何提示，失败与限制均以事件回传。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | UTSJSONObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): UTSJSONObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "accept",
+          "kebab": "accept",
+          "type": "UploadAccept",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "image",
+              "video",
+              "media",
+              "file",
+              "all"
+            ]
+          },
+          "default": "'image'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "选择入口：image-图片 / video-视频 / media-图片或视频 / file-文件 / all-任意文件",
+          "descFrom": "types"
+        },
+        {
+          "name": "multiple",
+          "kebab": "multiple",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否多选",
+          "descFrom": "types"
+        },
+        {
+          "name": "maxCount",
+          "kebab": "max-count",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "9",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "最大数量",
+          "descFrom": "types"
+        },
+        {
+          "name": "maxSize",
+          "kebab": "max-size",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "单文件上限，单位 byte，0 表示不限",
+          "descFrom": "types"
+        },
+        {
+          "name": "limitType",
+          "kebab": "limit-type",
+          "type": "string[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): string[] => []",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "允许的文件后缀（大小写不敏感、可带点），为空表示不限",
+          "descFrom": "types"
+        },
+        {
+          "name": "sourceType",
+          "kebab": "source-type",
+          "type": "UploadSourceType[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): UploadSourceType[] => ['album', 'camera']",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "图片来源：album-相册 / camera-相机",
+          "descFrom": "types"
+        },
+        {
+          "name": "sizeType",
+          "kebab": "size-type",
+          "type": "UploadSizeType[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): UploadSizeType[] => ['original', 'compressed']",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "图片压缩策略：original-原图 / compressed-压缩图",
+          "descFrom": "types"
+        },
+        {
+          "name": "camera",
+          "kebab": "camera",
+          "type": "'back' | 'front'",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "back",
+              "front"
+            ]
+          },
+          "default": "'back'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "摄像头：back-后置 / front-前置",
+          "descFrom": "types"
+        },
+        {
+          "name": "maxDuration",
+          "kebab": "max-duration",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "60",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "视频最长秒数",
+          "descFrom": "types"
+        },
+        {
+          "name": "mode",
+          "kebab": "mode",
+          "type": "UploadMode",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "grid",
+              "list",
+              "none"
+            ]
+          },
+          "default": "'grid'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "展示模式：grid-缩略图网格 / list-列表 / none-不渲染任何节点，由页面自绘",
+          "descFrom": "types"
+        },
+        {
+          "name": "width",
+          "kebab": "width",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "80",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "展示宽度，单位 px",
+          "descFrom": "types"
+        },
+        {
+          "name": "height",
+          "kebab": "height",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "80",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "展示高度，单位 px",
+          "descFrom": "types"
+        },
+        {
+          "name": "imageMode",
+          "kebab": "image-mode",
+          "type": "ImgMode",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "aspectFit",
+              "aspectFill",
+              "widthFix",
+              "top",
+              "bottom",
+              "center",
+              "scaleToFill"
+            ]
+          },
+          "default": "'aspectFill'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "缩略图裁剪方式",
+          "descFrom": "types"
+        },
+        {
+          "name": "imageShape",
+          "kebab": "image-shape",
+          "type": "ImageShape",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "square",
+              "circle"
+            ]
+          },
+          "default": "'square'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "缩略图与添加按钮形状",
+          "descFrom": "types"
+        },
+        {
+          "name": "showFileName",
+          "kebab": "show-file-name",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "列表模式是否显示文件名",
+          "descFrom": "types"
+        },
+        {
+          "name": "showFileSize",
+          "kebab": "show-file-size",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "列表模式是否显示文件大小",
+          "descFrom": "types"
+        },
+        {
+          "name": "uploadText",
+          "kebab": "upload-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "添加按钮文字，为空时按 accept 取语言包",
+          "descFrom": "types"
+        },
+        {
+          "name": "showAdd",
+          "kebab": "show-add",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否渲染内置添加区域，置 false 后由 add 插槽或外部按钮调用 choose() 自绘入口",
+          "descFrom": "types"
+        },
+        {
+          "name": "action",
+          "kebab": "action",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "上传地址，为空则只选择不自动上传",
+          "descFrom": "types"
+        },
+        {
+          "name": "name",
+          "kebab": "name",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'file'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "上传文件字段名",
+          "descFrom": "types"
+        },
+        {
+          "name": "header",
+          "kebab": "header",
+          "type": "UTSJSONObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): UTSJSONObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "上传请求头",
+          "descFrom": "types"
+        },
+        {
+          "name": "formData",
+          "kebab": "form-data",
+          "type": "UTSJSONObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): UTSJSONObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "上传附加表单",
+          "descFrom": "types"
+        },
+        {
+          "name": "autoUpload",
+          "kebab": "auto-upload",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "选择后是否自动上传",
+          "descFrom": "types"
+        },
+        {
+          "name": "deletable",
+          "kebab": "deletable",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否可删除",
+          "descFrom": "types"
+        },
+        {
+          "name": "showProgress",
+          "kebab": "show-progress",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否回显上传进度",
+          "descFrom": "types"
+        },
+        {
+          "name": "disabled",
+          "kebab": "disabled",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否禁用选择与删除",
+          "descFrom": "types"
+        },
+        {
+          "name": "preview",
+          "kebab": "preview",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "点击是否预览",
+          "descFrom": "types"
+        },
+        {
+          "name": "beforeUpload",
+          "kebab": "before-upload",
+          "type": "(file: UploadFile, index: number) => boolean | Promise<boolean>",
+          "typeResolved": {
+            "kind": "function",
+            "values": null
+          },
+          "default": null,
+          "defaultKind": "absent",
+          "required": false,
+          "desc": "上传前钩子，返回 false 跳过该文件",
+          "descFrom": "types"
+        },
+        {
+          "name": "beforeRemove",
+          "kebab": "before-remove",
+          "type": "(file: UploadFile, index: number) => boolean | Promise<boolean>",
+          "typeResolved": {
+            "kind": "function",
+            "values": null
+          },
+          "default": null,
+          "defaultKind": "absent",
+          "required": false,
+          "desc": "删除前钩子，返回 false 取消删除",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "payload": "files: UploadFile[]",
+          "desc": "增删/清空/上传状态落定后触发"
+        },
+        {
+          "name": "progress",
+          "payload": "file: UploadFile, percent: number",
+          "desc": "上传进度更新时触发"
+        },
+        {
+          "name": "success",
+          "payload": "file: UploadFile, index: number",
+          "desc": "单文件上传成功时触发"
+        },
+        {
+          "name": "fail",
+          "payload": "file: UploadFile, index: number",
+          "desc": "单文件上传失败时触发，file.error 为错误信息"
+        },
+        {
+          "name": "remove",
+          "payload": "file: UploadFile, index: number",
+          "desc": "删除完成时触发"
+        },
+        {
+          "name": "preview",
+          "payload": "file: UploadFile, index: number",
+          "desc": "点击预览时触发（内部预览前）"
+        },
+        {
+          "name": "reject",
+          "payload": "files: UploadFile[], reason: UploadRejectReason",
+          "desc": "选择结果被过滤时触发，reason 为 size/type/count"
+        },
+        {
+          "name": "chooseFail",
+          "payload": "message: string",
+          "desc": "选择器调用失败时触发（用户取消不触发）"
+        }
+      ],
+      "models": [
+        {
+          "name": "modelValue",
+          "channels": [
+            "defineModel"
+          ],
+          "propName": "modelValue",
+          "updateEvent": "update:modelValue",
+          "default": null
+        }
+      ],
+      "slots": [
+        {
+          "name": "add",
+          "desc": "替换内置添加按钮的内容，点击仍走内部 choose()"
+        },
+        {
+          "name": "file",
+          "desc": "自定义每个文件项的渲染，作用域参数 item（UploadFile）与 index；启用后内置缩略图、进度、删除与重试都不再渲染，尺寸与内部布局由插槽内容决定，交互需自行调用实例方法 upload(index)/remove(index)；仅在 grid / list 下参与渲染，mode=none 时项间容器归页面，插槽不再生效"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "choose"
+        },
+        {
+          "name": "upload"
+        },
+        {
+          "name": "uploadBatch"
+        },
+        {
+          "name": "clear"
+        },
+        {
+          "name": "remove"
+        },
+        {
+          "name": "addFiles"
+        }
+      ],
+      "warnings": [],
+      "apiHash": "sha256:95c277f7615b2498132a91ea2fd8bc9d8399967354289f13cfcb035a7b1d4b5d"
     }
   },
   "symbols": {
@@ -18344,6 +18897,43 @@
     "UViewProXThemeOptions": {
       "kind": "opaque"
     },
+    "UploadAccept": {
+      "kind": "literalUnion",
+      "values": [
+        "image",
+        "video",
+        "media",
+        "file",
+        "all"
+      ]
+    },
+    "UploadFile": {
+      "kind": "object"
+    },
+    "UploadFileType": {
+      "kind": "literalUnion",
+      "values": [
+        "image",
+        "video",
+        "file"
+      ]
+    },
+    "UploadMode": {
+      "kind": "literalUnion",
+      "values": [
+        "grid",
+        "list",
+        "none"
+      ]
+    },
+    "UploadRejectReason": {
+      "kind": "literalUnion",
+      "values": [
+        "size",
+        "type",
+        "count"
+      ]
+    },
     "UploadSizeType": {
       "kind": "literalUnion",
       "values": [
@@ -18357,18 +18947,27 @@
         "album",
         "camera"
       ]
+    },
+    "UploadStatus": {
+      "kind": "literalUnion",
+      "values": [
+        "ready",
+        "uploading",
+        "success",
+        "failed"
+      ]
     }
   },
   "errors": [],
   "stats": {
-    "components": 74,
-    "props": 1041,
-    "events": 136,
-    "models": 30,
-    "slots": 74,
-    "methods": 64,
+    "components": 75,
+    "props": 1072,
+    "events": 144,
+    "models": 31,
+    "slots": 76,
+    "methods": 70,
     "warnings": 0,
-    "requested": 79
+    "requested": 80
   },
   "unresolvedRefs": []
 }
