@@ -2,8 +2,8 @@
 
 # ux-line-progress API
 
-> 来源：`components/ux-line-progress`（uview-pro-x v2.1.1）
-> API 指纹：`sha256:767793c117b1369f37feb8ba82873fa1c7a58fbecd66b909311ab242a7d10124`
+> 来源：`components/ux-line-progress`（uview-pro-x v2.1.7）
+> API 指纹：`sha256:fb6b370efe66cb4f6d1271658976af1bf6dfcb4f74e352d069775eda994d0a99`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only line-progress`
 
 展示操作或任务的当前进度，比如上传文件，是一个线形的进度条。
@@ -23,6 +23,7 @@
 | `height` | 进度条的高度，单位px | `number \| string` | `DEFAULT_HEIGHT` |
 | `striped` | 是否显示条纹 | `boolean` | `false` |
 | `striped-active` / `stripedActive` | 条纹是否具有动态效果 | `boolean` | `false` |
+| `animation` | 是否启用宽度过渡动画（默认 true）；倒计时、轮询等高频刷新场景建议关闭，避免低端机连续逐帧重排 | `boolean` | `true` |
 
 ## 类型定义
 

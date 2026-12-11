@@ -2,7 +2,7 @@
 
 # ux-avatar-group API
 
-> 来源：`components/ux-avatar-group`（uview-pro-x-uts v1.2.1）
+> 来源：`components/ux-avatar-group`（uview-pro-x-uts v1.2.7）
 > API 指纹：`sha256:087cd6d87ead1271b0b26a4a954af1d740d72b8039ab7f0bac45f2da5f4da2a2`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only avatar-group`
 

@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.6",
-  "libHash": "sha256:1f8f21ca7b3251033f5db0deff83b03fe0ef6d2742f5ffa5c46e02a23d94ee12",
+  "libVersion": "2.1.7",
+  "libHash": "sha256:18f143e6fcf100795aafb1b2752ddbbc5fd71f50478ebe08e5ada8cdd32d79cf",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -7656,6 +7656,20 @@
           "required": false,
           "desc": "条纹是否具有动态效果",
           "descFrom": "types"
+        },
+        {
+          "name": "animation",
+          "kebab": "animation",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否启用宽度过渡动画（默认 true）；倒计时、轮询等高频刷新场景建议关闭，避免低端机连续逐帧重排",
+          "descFrom": "types"
         }
       ],
       "events": [],
@@ -7674,7 +7688,7 @@
       "typeDefs": {
         "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:767793c117b1369f37feb8ba82873fa1c7a58fbecd66b909311ab242a7d10124"
+      "apiHash": "sha256:fb6b370efe66cb4f6d1271658976af1bf6dfcb4f74e352d069775eda994d0a99"
     },
     "ux-link": {
       "name": "ux-link",
@@ -19257,7 +19271,7 @@
   "errors": [],
   "stats": {
     "components": 75,
-    "props": 1072,
+    "props": 1073,
     "events": 144,
     "models": 31,
     "slots": 76,

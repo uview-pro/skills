@@ -2,7 +2,7 @@
 
 # ux-upload API
 
-> 来源：`components/ux-upload`（uview-pro-x-uts v1.2.6）
+> 来源：`components/ux-upload`（uview-pro-x-uts v1.2.7）
 > API 指纹：`sha256:95c277f7615b2498132a91ea2fd8bc9d8399967354289f13cfcb035a7b1d4b5d`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only upload`
 

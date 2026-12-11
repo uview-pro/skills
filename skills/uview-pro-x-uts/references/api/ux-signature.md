@@ -2,7 +2,7 @@
 
 # ux-signature API
 
-> 来源：`components/ux-signature`（uview-pro-x-uts v1.2.1）
+> 来源：`components/ux-signature`（uview-pro-x-uts v1.2.7）
 > API 指纹：`sha256:d50d8f20ea0a6a623801995d1abda1950f3f6b0d1cfb0010234b9cd343bad086`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only signature`
 

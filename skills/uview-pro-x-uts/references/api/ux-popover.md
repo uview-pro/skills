@@ -2,7 +2,7 @@
 
 # ux-popover API
 
-> 来源：`components/ux-popover`（uview-pro-x-uts v1.2.1）
+> 来源：`components/ux-popover`（uview-pro-x-uts v1.2.7）
 > API 指纹：`sha256:c6b7f3c8f89fe951920fcb41a634c93f66389963c87564308bc9f330a4c6bd50`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only popover`
 

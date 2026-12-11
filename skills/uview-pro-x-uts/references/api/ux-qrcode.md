@@ -2,7 +2,7 @@
 
 # ux-qrcode API
 
-> 来源：`components/ux-qrcode`（uview-pro-x-uts v1.2.1）
+> 来源：`components/ux-qrcode`（uview-pro-x-uts v1.2.7）
 > API 指纹：`sha256:ee3d8c0af43b6b9983d06a86dfc6d493bed2a87111b4691972d42a8495974529`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only qrcode`
 
