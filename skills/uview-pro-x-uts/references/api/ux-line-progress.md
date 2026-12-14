@@ -2,7 +2,7 @@
 
 # ux-line-progress API
 
-> 来源：`components/ux-line-progress`（uview-pro-x-uts v1.2.7）
+> 来源：`components/ux-line-progress`（uview-pro-x-uts v1.2.8）
 > API 指纹：`sha256:58158b955b51bc4f6d94081d9880ac49ed028bc38695ed2e9d71d9cb1fcca179`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only line-progress`
 

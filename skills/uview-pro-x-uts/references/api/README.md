@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x-uts v1.2.7 ｜ 全库 API 指纹 `sha256:97fe5350f02d0a0b8af6368d288f5a6a8f7686f66979937550a9363979259fd7` ｜ 75 个组件
+> uview-pro-x-uts v1.2.8 ｜ 全库 API 指纹 `sha256:ef3e620ff2713340ffb9f28d41e1817a745aa5cee81134fc84bfd5dfa415ac5a` ｜ 77 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -99,6 +99,8 @@
 | 组件 | 说明 | v-model | 事件数 |
 | --- | --- | --- | --- |
 | [ux-back-top](./ux-back-top.md) | 页面滚动时显示的返回顶部按钮 | — | 1 |
+| [ux-dropdown](./ux-dropdown.md) | 菜单栏标题 + 展开面板的组合控件，面板内容由 `ux-dropdown-item` 提供（内置单选列表或默认插槽） | — | 3 |
+| [ux-dropdown-item](./ux-dropdown-item.md) | 配合 `ux-dropdown` 的菜单项：向父级登记标题、禁用与可见性，菜单栏与展开层由父级统一渲染 | `v-model` | 1 |
 | [ux-link](./ux-link.md) | 该组件为超链接组件，在不同平台有不同表现形式：在APP平台会通过plus环境打开内置浏览器，在小程序中把链接复制到粘贴板，同时提示信息，在H5中通过window.open打开链接 | — | 1 |
 | [ux-navbar](./ux-navbar.md) | 此组件一般用于在特殊情况下，需要自定义导航栏的时候用到，一般建议使用 uni-app 自带的导航栏 | — | 0 |
 | [ux-pagination](./ux-pagination.md) | 上一页 / 下一页按钮 + 页码文本的组合式分页器：总页数由 total 与 pageSize 计算 | `v-model` | 1 |
