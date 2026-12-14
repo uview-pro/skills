@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.8",
-  "libHash": "sha256:bb4f153757a4464ae644a380a111fff18817967ed52cd3ff0276f60f6c973a51",
+  "libVersion": "2.1.9",
+  "libHash": "sha256:9d4719d5b33956760344423c0dbbce7214839a432523747b7fc201bcf09372ae",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -3474,6 +3474,20 @@
           "descFrom": "types"
         },
         {
+          "name": "animation",
+          "kebab": "animation",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否启用进度增长动画，关闭后直接画到目标值",
+          "descFrom": "types"
+        },
+        {
           "name": "type",
           "kebab": "type",
           "type": "string",
@@ -3518,7 +3532,7 @@
       "typeDefs": {
         "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:36322c3d467401818a1f957ba1443b185a7958b655f00bc868b6e6aed9dc922d"
+      "apiHash": "sha256:39a5ce63247704208ce4bc7e2ad8581437ebcb9434e36c94378aa4a0951b4c3e"
     },
     "ux-col": {
       "name": "ux-col",
@@ -19944,7 +19958,7 @@
   "errors": [],
   "stats": {
     "components": 77,
-    "props": 1107,
+    "props": 1108,
     "events": 148,
     "models": 33,
     "slots": 78,
