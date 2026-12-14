@@ -115,6 +115,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-steps` / `ux-step` | 步骤条 / 步骤项 |
 | `ux-link` | 链接 |
 | `ux-pagination` | 分页 |
+| `ux-dropdown` / `ux-dropdown-item` | 菜单栏 + 下拉面板（内置单选列表或自定义插槽，`v-model` 回显选中值） |
 
 ### 其他
 

@@ -40,7 +40,7 @@ const GROUPS = [
     ['数据展示', ['ux-line-progress', 'ux-circle-progress', 'ux-count-to', 'ux-count-down', 'ux-swiper', 'ux-qrcode']],
     ['反馈', ['ux-action-sheet', 'ux-toast', 'ux-notice-bar', 'ux-collapse', 'ux-collapse-item', 'ux-popup', 'ux-popover', 'ux-swipe-action', 'ux-modal', 'ux-mask', 'ux-loading', 'ux-loadmore', 'ux-empty', 'ux-no-network', 'ux-alert-tips', 'ux-top-tips']],
     ['布局', ['ux-line', 'ux-card', 'ux-grid', 'ux-grid-item', 'ux-divider', 'ux-row', 'ux-col', 'ux-section', 'ux-sticky', 'ux-gap', 'ux-safe-bottom', 'ux-status-bar']],
-    ['导航', ['ux-tabbar', 'ux-back-top', 'ux-navbar', 'ux-tabs', 'ux-subsection', 'ux-steps', 'ux-step', 'ux-link', 'ux-pagination']],
+    ['导航', ['ux-tabbar', 'ux-back-top', 'ux-navbar', 'ux-tabs', 'ux-subsection', 'ux-steps', 'ux-step', 'ux-link', 'ux-pagination', 'ux-dropdown', 'ux-dropdown-item']],
     ['其他', ['ux-transition', 'ux-skeleton', 'ux-config-provider', 'ux-full-screen']],
 ];
 

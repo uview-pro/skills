@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.7",
-  "libHash": "sha256:18f143e6fcf100795aafb1b2752ddbbc5fd71f50478ebe08e5ada8cdd32d79cf",
+  "libVersion": "2.1.8",
+  "libHash": "sha256:bb4f153757a4464ae644a380a111fff18817967ed52cd3ff0276f60f6c973a51",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -4841,6 +4841,669 @@
         "JsonObject": "Record<string, any>"
       },
       "apiHash": "sha256:e435fcf3a996339c301711cfdece935ee462ea4ab137b9c8aa1dc55ebe919f4c"
+    },
+    "ux-dropdown": {
+      "name": "ux-dropdown",
+      "dir": "components/ux-dropdown",
+      "description": "菜单栏标题 + 展开面板的组合控件，面板内容由 `ux-dropdown-item` 提供（内置单选列表或默认插槽）。面板从菜单边铺向屏幕另一侧，点面板外任意位置收起，也能直接切到其它标题；高度取内容自然高与可用高度中的较小值，超出在面板内滚动。默认与菜单栏等宽（panelWidth 可改），只有展开项标题为激活色；fixed 时固定在顶部，否则页面滚动即收起。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "direction",
+          "kebab": "direction",
+          "type": "DropdownDirection",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "down",
+              "up"
+            ]
+          },
+          "default": "'down'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "展开方向，down-向下展开，up-向上展开（默认 down）",
+          "descFrom": "types"
+        },
+        {
+          "name": "height",
+          "kebab": "height",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "44",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "菜单栏高度，数字按 config.unit 解释（默认 44）",
+          "descFrom": "types"
+        },
+        {
+          "name": "titleSize",
+          "kebab": "title-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "15",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "标题区字号，showSelected 后的已选文案同字号（默认 15）",
+          "descFrom": "types"
+        },
+        {
+          "name": "arrowIcon",
+          "kebab": "arrow-icon",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'arrow-down'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "箭头图标名（默认 arrow-down）",
+          "descFrom": "types"
+        },
+        {
+          "name": "arrowIconSize",
+          "kebab": "arrow-icon-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "14",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "箭头尺寸（默认 14）",
+          "descFrom": "types"
+        },
+        {
+          "name": "activeColor",
+          "kebab": "active-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "激活态标题与箭头色（展开项与已选值项），空值取主题色 primary",
+          "descFrom": "types"
+        },
+        {
+          "name": "inactiveColor",
+          "kebab": "inactive-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "未激活标题色，空值取主题主内容色 mainColor",
+          "descFrom": "types"
+        },
+        {
+          "name": "borderBottom",
+          "kebab": "border-bottom",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "菜单栏是否显示下边框（默认 false）",
+          "descFrom": "types"
+        },
+        {
+          "name": "borderRadius",
+          "kebab": "border-radius",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "8",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "面板圆角，等宽菜单栏时只圆菜单对侧两角；自定义宽度时只圆未贴屏幕边的角（默认 8）",
+          "descFrom": "types"
+        },
+        {
+          "name": "panelBorder",
+          "kebab": "panel-border",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "面板是否显示 1px 描边，描边取主题边框色，贴菜单那一侧不描（默认 false）",
+          "descFrom": "types"
+        },
+        {
+          "name": "panelWidth",
+          "kebab": "panel-width",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'menu'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "面板宽度：menu-跟随菜单栏（默认）/ screen-铺满视口 / 数值按 config.unit 解释 / 百分比相对视口宽；自定义宽度时以展开的标题项居中，展开项自带 width 时以它为准",
+          "descFrom": "types"
+        },
+        {
+          "name": "maskBgColor",
+          "kebab": "mask-bg-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "遮罩底色，空值取主题遮罩色 maskColor，传全透明即纯点击捕获（默认空）",
+          "descFrom": "types"
+        },
+        {
+          "name": "maskCloseAble",
+          "kebab": "mask-close-able",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "点击遮罩是否关闭面板（默认 true）",
+          "descFrom": "types"
+        },
+        {
+          "name": "duration",
+          "kebab": "duration",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "300",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "展开 / 收起过渡时长，单位 ms（默认 300）",
+          "descFrom": "types"
+        },
+        {
+          "name": "navbar",
+          "kebab": "navbar",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "页面顶部结构：default-原生导航栏 / custom-自绘导航栏 / none-全屏无导航栏 / 数值-自绘导航栏本体高度；空值读全局 componentProps['ux-dropdown'].navbar，最终回退 default",
+          "descFrom": "types"
+        },
+        {
+          "name": "fixed",
+          "kebab": "fixed",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "菜单栏是否固定在顶部，避让高度由 navbar 决定（默认 false）；App 端不要运行时改，确需动态切换时用 v-if 重新初始化",
+          "descFrom": "types"
+        },
+        {
+          "name": "offsetTop",
+          "kebab": "offset-top",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "在 navbar 算出的避让高度之上叠加的额外偏移，数字按 config.unit 解释（默认 0）",
+          "descFrom": "types"
+        },
+        {
+          "name": "zIndex",
+          "kebab": "z-index",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "展开层层级，空值取主题层级 $u.zIndex.dropdown",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "open",
+          "payload": "",
+          "desc": "展开时触发（通知型，无载荷）"
+        },
+        {
+          "name": "close",
+          "payload": "",
+          "desc": "开始收起时触发（通知型，无载荷）"
+        },
+        {
+          "name": "change",
+          "payload": "name: string",
+          "desc": "激活项变化时触发，参数为当前激活项 name，空串表示收起"
+        }
+      ],
+      "models": [],
+      "slots": [
+        {
+          "name": "default",
+          "desc": "放置 ux-dropdown-item"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "open"
+        },
+        {
+          "name": "close"
+        },
+        {
+          "name": "refresh"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "DropdownDirection": "'down' | 'up'",
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:fc5faff9e9bc68114e19c3cbea02f37a6f20b70328e78423587a9021f53e8b54"
+    },
+    "ux-dropdown-item": {
+      "name": "ux-dropdown-item",
+      "dir": "components/ux-dropdown-item",
+      "description": "配合 `ux-dropdown` 的菜单项：向父级登记标题、禁用与可见性，菜单栏与展开层由父级统一渲染。展开时默认渲染内置单选列表，提供默认插槽则改用插槽；选中后收起并回写 v-model，标题可换成所选文案。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义面板根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义面板根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "name",
+          "kebab": "name",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "菜单项标识，空值按注册顺序生成；用于父组件 open(name) 与 v-for 稳定",
+          "descFrom": "types"
+        },
+        {
+          "name": "title",
+          "kebab": "title",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "菜单栏标题",
+          "descFrom": "types"
+        },
+        {
+          "name": "options",
+          "kebab": "options",
+          "type": "DropdownOption[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): DropdownOption[] => []",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "内置单选列表",
+          "descFrom": "types"
+        },
+        {
+          "name": "labelName",
+          "kebab": "label-name",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'label'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "选项文案字段名（默认 label）",
+          "descFrom": "types"
+        },
+        {
+          "name": "valueName",
+          "kebab": "value-name",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'value'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "选项值字段名（默认 value）",
+          "descFrom": "types"
+        },
+        {
+          "name": "titleName",
+          "kebab": "title-name",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'title'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "选项标题字段名：选中后菜单栏取这个字段，留空回退 label（默认 title）",
+          "descFrom": "types"
+        },
+        {
+          "name": "showSelected",
+          "kebab": "show-selected",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "标题显示所选文案而非 title（默认 true）；匹配不到时回退 title",
+          "descFrom": "types"
+        },
+        {
+          "name": "highlightSelected",
+          "kebab": "highlight-selected",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "选中后标题是否保持激活色：默认 false（只在展开时高亮，收起后靠文案变化体现已选）",
+          "descFrom": "types"
+        },
+        {
+          "name": "disabled",
+          "kebab": "disabled",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否禁用：标题置灰且点击无效（默认 false）",
+          "descFrom": "types"
+        },
+        {
+          "name": "show",
+          "kebab": "show",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否进入菜单栏，false 时不占位（默认 true）",
+          "descFrom": "types"
+        },
+        {
+          "name": "maxHeight",
+          "kebab": "max-height",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "面板内容限高，留空按内容自然高；有值时超出滚动",
+          "descFrom": "types"
+        },
+        {
+          "name": "panelWidth",
+          "kebab": "panel-width",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "这一项展开时的面板宽度：设置后覆盖父级 panel-width，留空跟随父级；它不改菜单栏标题格的宽度，标题格始终等分菜单栏；同样接受 menu / screen，数值按 config.unit 解释，百分比相对视口宽",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "payload": "value: string | number",
+          "desc": "选中某个选项时触发，参数为选中值"
+        }
+      ],
+      "models": [
+        {
+          "name": "modelValue",
+          "channels": [
+            "defineModel"
+          ],
+          "propName": "modelValue",
+          "updateEvent": "update:modelValue",
+          "default": null
+        },
+        {
+          "name": "show",
+          "channels": [
+            "prop"
+          ],
+          "propName": "show",
+          "updateEvent": null,
+          "default": "true"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "desc": "自定义面板内容（存在时不渲染内置列表）"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "isActive"
+        },
+        {
+          "name": "itemName"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "AlignType": "'top' | 'center' | 'bottom'",
+        "BackTopShape": "'square' | 'circle'",
+        "BadgeSize": "'default' | 'mini'",
+        "BeforeChangeInterceptor": "() => Promise<boolean> | boolean",
+        "BorderType": "'surround' | 'none' | 'bottom'",
+        "ButtonFormType": "'' | 'submit' | 'reset'",
+        "ButtonOpenType": "| 'feedback' | 'share' | 'getUserInfo' | 'contact' | 'getPhoneNumber' | 'launchApp' | 'openSetting' | 'chooseAvatar' | 'getAuthorize' | 'lifestyle' | 'contactShare' | 'openGroupProfile' | 'openGuildProfile' | 'openPublicProfile' | 'shareMessageToFriend' | 'addFriend' | 'addColorSign' | 'addGroupApp' | 'addToFavorites' | 'chooseAddress' | 'chooseInvoiceTitle' | 'login' | 'subscribe' | 'favorite' | 'watchLater' | 'openProfile' | 'agreePrivacyAuthorization'",
+        "ButtonScope": "'phoneNumber' | 'userInfo'",
+        "ButtonShape": "'square' | 'round' | 'circle'",
+        "ButtonSize": "SizeType",
+        "ButtonType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
+        "CalendarMode": "'date' | 'range'",
+        "CellItemArrowDirection": "'right' | 'up' | 'down'",
+        "ColorType": "| 'primary' | 'primaryDark' | 'primaryDisabled' | 'primaryLight' | 'bgColor' | 'bgWhite' | 'bgGrayLight' | 'bgGrayDark' | 'bgBlack' | 'info' | 'infoDark' | 'infoDisabled' | 'infoLight' | 'warning' | 'warningDark' | 'warningDisabled' | 'warningLight' | 'error' | 'errorDark' | 'errorDisabled' | 'errorLight' | 'success' | 'successDark' | 'successDisabled' | 'successLight' | 'mainColor' | 'contentColor' | 'tipsColor' | 'lightColor' | 'borderColor' | 'whiteColor' | 'blackColor' | 'dividerColor' | 'maskColor' | 'shadowColor'",
+        "DarkMode": "'auto' | 'light' | 'dark'",
+        "Direction": "'horizontal' | 'vertical'",
+        "DropdownDirection": "'down' | 'up'",
+        "DropdownOption": "{ label: string; title?: string; value: string | number; disabled?: boolean; }; export const ThemeType: ThemeType = 'primary'; export const SizeType: SizeType = 'default'; export const ImgMode: ImgMode = 'aspectFit'; export const Direction: Direction = 'horizontal'; export const DropdownDirection: DropdownDirection = 'down'; export const Sex: Sex = 'man'; export const Shape: Shape = 'square'; export const ButtonShape: ButtonShape = 'square'; export const ImageShape: ImageShape = 'square'; export const BackTopShape: BackTopShape = 'square'; export const Effect: Effect = 'linear'; export const TextAlign: TextAlign = 'left'; export const JustifyType: JustifyType = 'start'; export const AlignType: AlignType = 'top'; export const ScrollDirection: ScrollDirection = 'row'; export const PlayState: PlayState = 'play'; export const BadgeSize: BadgeSize = 'default'; export const ButtonType: ButtonType = 'primary'; export const ButtonSize: ButtonSize = 'default'; export const ButtonFormType: ButtonFormType = ''; export const ButtonScope: ButtonScope = 'phoneNumber'; export const ButtonOpenType: ButtonOpenType = 'feedback'; export const CalendarMode: CalendarMode = 'date'; export const CellItemArrowDirection: CellItemArrowDirection = 'right'; export const FormLabelPosition: FormLabelPosition = 'left'; export const FormRules: FormRules = new Map<string, FormRule[]>(); export const InputType: InputType = 'text'; export const InputAlign: InputAlign = 'left'; export const InputConfirmType: InputConfirmType = 'send'; export const InputLabelPosition: InputLabelPosition = 'left'; export const BorderType: BorderType = 'surround'; export const FormErrorType: FormErrorType = 'message'; export const IconLabelPosition: IconLabelPosition = 'left'; export const LineDirection: LineDirection = 'row'; export const LineBorderStyle: LineBorderStyle = 'solid'; export const LoadmoreStatus: LoadmoreStatus = 'loadmore'; export const LoadmoreIconType: LoadmoreIconType = 'circle'; export const MessageInputMode: MessageInputMode = 'box'; export const NumberKeyboardMode: NumberKeyboardMode = 'number'; export const PickerMode: PickerMode = 'region'; export const PopupMode: PopupMode = 'left'; export const PopupCloseIconPos: PopupCloseIconPos = 'top-left'; export const BeforeChangeInterceptor: BeforeChangeInterceptor = (): boolean => true; export const RowJustify: RowJustify = 'start'; export const RowAlign: RowAlign = 'top'; export const SearchShape: SearchShape = 'square'; export const SelectMode: SelectMode = 'single-column'; export const StepMode: StepMode = 'dot'; export const StepDirection: StepDirection = 'row'; export const SubsectionMode: SubsectionMode = 'button'; export const SwiperMode: SwiperMode = 'round'; export const SwiperIndicatorPosition: SwiperIndicatorPosition = 'topLeft'; export const TabsSwiperAutoCenterMode: TabsSwiperAutoCenterMode = 'window'; export const TagMode: TagMode = 'light'; export const TagShape: TagShape = 'square'; export const TagSize: TagSize = 'default'; export const EmptyMode: EmptyMode = 'cart'; export const ToastPosition: ToastPosition = 'top'; export const UploadSizeType: UploadSizeType = 'original'; export const UploadSourceType: UploadSourceType = 'album'; export const UploadAccept: UploadAccept = 'image'; export const UploadMode: UploadMode = 'grid'; export const UploadFileType: UploadFileType = 'image'; export const UploadStatus: UploadStatus = 'ready'; export const UploadRejectReason: UploadRejectReason = 'size'; export const FabPosition: FabPosition = 'left-top'; export const FabDirection: FabDirection = 'top'; export const TransitionPreset: TransitionPreset = 'fade'; export const JsonObject: JsonObject = {}; export const ColorType: ColorType = 'primary'; export const DarkMode: DarkMode = 'auto'; export const UViewProXThemeOptions: Array<Theme> = new Array<Theme>(); export const PaginationDirection: PaginationDirection = 'prev'",
+        "Effect": "'linear' | 'ease' | 'ease-in' | 'ease-in-out' | 'ease-out' | 'step-start' | 'step-end'",
+        "EmptyMode": "| 'cart' | 'page' | 'search' | 'address' | 'wifi' | 'order' | 'coupon' | 'favor' | 'permission' | 'history' | 'news' | 'message' | 'list' | 'data'",
+        "FabDirection": "'top' | 'bottom' | 'left' | 'right'",
+        "FabPosition": "| 'left-top' | 'right-top' | 'left-bottom' | 'right-bottom' | 'left-center' | 'right-center' | 'top-center' | 'bottom-center'",
+        "FormErrorType": "'message' | 'border' | 'border-bottom' | 'none' | 'toast'",
+        "FormLabelPosition": "'left' | 'top'",
+        "FormRule": "{ required?: boolean; message?: string; trigger?: string; min?: number; max?: number; pattern?: RegExp; validator?: (value: any | null) => boolean | string; }",
+        "FormRules": "Map<string, FormRule[]>",
+        "IconLabelPosition": "'left' | 'top' | 'right' | 'bottom'",
+        "ImageShape": "'square' | 'circle'",
+        "ImgMode": "'aspectFit' | 'aspectFill' | 'widthFix' | 'top' | 'bottom' | 'center' | 'scaleToFill'",
+        "InputAlign": "'left' | 'center' | 'right'",
+        "InputConfirmType": "'send' | 'search' | 'next' | 'go' | 'done'",
+        "InputLabelPosition": "'left' | 'top'",
+        "InputType": "| 'text' | 'number' | 'idcard' | 'digit' | 'password' | 'textarea' | 'phone' | 'url' | 'email' | 'safe-password' | 'name' | 'nickname' | 'bank-card' | 'tel' | 'select'",
+        "JsonObject": "Record<string, any>",
+        "JustifyType": "'start' | 'end' | 'center' | 'around' | 'between'",
+        "LineBorderStyle": "'solid' | 'dashed' | 'dotted'",
+        "LineDirection": "'row' | 'column'",
+        "LoadmoreIconType": "'circle' | 'flower'",
+        "LoadmoreStatus": "'loadmore' | 'loading' | 'nomore'",
+        "MessageInputMode": "'box' | 'bottomLine' | 'middleLine'",
+        "NumberKeyboardMode": "'number' | 'card'",
+        "PaginationDirection": "'prev' | 'next'",
+        "PickerMode": "'region' | 'time' | 'selector' | 'multiSelector'",
+        "PlayState": "'play' | 'paused'",
+        "PopupCloseIconPos": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+        "PopupMode": "'left' | 'right' | 'top' | 'bottom' | 'center'",
+        "RowAlign": "'top' | 'center' | 'bottom'",
+        "RowJustify": "| 'start' | 'flex-start' | 'end' | 'flex-end' | 'center' | 'around' | 'space-around' | 'between' | 'space-between'",
+        "ScrollDirection": "'row' | 'column'",
+        "SearchShape": "'square' | 'round'",
+        "SelectMode": "'single-column' | 'mutil-column' | 'mutil-column-auto'",
+        "Sex": "'man' | 'woman'",
+        "Shape": "'square' | 'round' | 'circle'",
+        "SizeType": "'default' | 'small' | 'large'",
+        "StepDirection": "'row' | 'column'",
+        "StepMode": "'dot' | 'number'",
+        "SubsectionMode": "'button' | 'subsection'",
+        "SwiperIndicatorPosition": "| 'topLeft' | 'topCenter' | 'topRight' | 'bottomLeft' | 'bottomCenter' | 'bottomRight'",
+        "SwiperMode": "'round' | 'dot' | 'rect' | 'number' | 'none'",
+        "TabsSwiperAutoCenterMode": "'window'",
+        "TagMode": "'light' | 'dark' | 'plain'",
+        "TagShape": "'square' | 'round' | 'roundLeft' | 'roundRight'",
+        "TagSize": "'default' | 'mini'",
+        "TextAlign": "'left' | 'center' | 'right'",
+        "Theme": "{ name: string; label?: string | null; description?: string | null; color: ThemeColor; darkColor?: ThemeColor | null; css?: JsonObject | null; darkCss?: JsonObject | null; }",
+        "ThemeColor": "{ primary?: string | null; primaryDark?: string | null; primaryDisabled?: string | null; primaryLight?: string | null; success?: string | null; successDark?: string | null; successDisabled?: string | null; successLight?: string | null; warning?: string | null; warningDark?: string | null; warningDisabled?: string | null; warningLight?: string | null; error?: string | null; errorDark?: string | null; errorDisabled?: string | null; errorLight?: string | null; info?: string | null; infoDark?: string | null; infoDisabled?: string | null; infoLight?: string | null; whiteColor?: string | null; blackColor?: string | null; mainColor?: string | null; contentColor?: string | null; tipsColor?: string | null; lightColor?: string | null; borderColor?: string | null; dividerColor?: string | null; maskColor?: string | null; shadowColor?: string | null; bgColor?: string | null; bgWhite?: string | null; bgGrayLight?: string | null; bgGrayDark?: string | null; bgBlack?: string | null; }",
+        "ThemeType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
+        "Themes": "{ themes: Theme[]; defaultTheme?: string; defaultDarkMode?: DarkMode; isForce?: boolean; }",
+        "ToastPosition": "'top' | 'center' | 'bottom'",
+        "TransitionPreset": "| 'fade' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'zoom-in' | 'zoom-out'",
+        "UViewProXThemeOptions": "ThemeColor | Theme[] | Themes",
+        "UploadAccept": "'image' | 'video' | 'media' | 'file' | 'all'",
+        "UploadFileType": "'image' | 'video' | 'file'",
+        "UploadMode": "'grid' | 'list' | 'none'",
+        "UploadRejectReason": "'size' | 'type' | 'count'",
+        "UploadSizeType": "'original' | 'compressed'",
+        "UploadSourceType": "'album' | 'camera'",
+        "UploadStatus": "'ready' | 'uploading' | 'success' | 'failed'"
+      },
+      "apiHash": "sha256:95a5e05fa9e7314eef3325472bff17f3be0a2a4f3ccb8e09cf72b973656a66d0"
     },
     "ux-empty": {
       "name": "ux-empty",
@@ -18711,6 +19374,16 @@
         "vertical"
       ]
     },
+    "DropdownDirection": {
+      "kind": "literalUnion",
+      "values": [
+        "down",
+        "up"
+      ]
+    },
+    "DropdownOption": {
+      "kind": "object"
+    },
     "Effect": {
       "kind": "literalUnion",
       "values": [
@@ -19270,14 +19943,14 @@
   },
   "errors": [],
   "stats": {
-    "components": 75,
-    "props": 1073,
-    "events": 144,
-    "models": 31,
-    "slots": 76,
-    "methods": 70,
+    "components": 77,
+    "props": 1107,
+    "events": 148,
+    "models": 33,
+    "slots": 78,
+    "methods": 75,
     "warnings": 0,
-    "requested": 80
+    "requested": 82
   },
   "unresolvedRefs": []
 }
