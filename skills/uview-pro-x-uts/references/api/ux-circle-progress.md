@@ -2,8 +2,8 @@
 
 # ux-circle-progress API
 
-> 来源：`components/ux-circle-progress`（uview-pro-x-uts v1.2.8）
-> API 指纹：`sha256:321a5b83ba3066ca37433fc58385832d9da1a885ec6008aa93ed1526aef1e73a`
+> 来源：`components/ux-circle-progress`（uview-pro-x-uts v1.2.9）
+> API 指纹：`sha256:bef074337446cb80e3a91c402b200fa6e6bf8d9dcfd1a97171c2c553c8a00dc6`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only circle-progress`
 
 展示操作或任务的当前进度，是一个圆形的进度条。
@@ -20,6 +20,7 @@
 | `width` | 整个圆环组件的宽度，高度=宽度，单位 px | `number \| string` | `100` |
 | `border-width` / `borderWidth` | 圆环的边框宽度，单位 px | `number \| string` | `7` |
 | `duration` | 整个圆环画一圈的时间，单位 ms | `number \| string` | `1500` |
+| `animation` | 是否启用进度增长动画，关闭后直接画到目标值 | `boolean` | `true` |
 | `type` | 主题类型：primary\|success\|warning\|error\|info，设置后 activeColor 失效 | `string` | `''` |
 | `bg-color` / `bgColor` | 整个组件背景颜色 | `string` | `''` |
 

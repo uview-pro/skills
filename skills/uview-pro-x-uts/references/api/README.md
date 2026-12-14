@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x-uts v1.2.8 ｜ 全库 API 指纹 `sha256:ef3e620ff2713340ffb9f28d41e1817a745aa5cee81134fc84bfd5dfa415ac5a` ｜ 77 个组件
+> uview-pro-x-uts v1.2.9 ｜ 全库 API 指纹 `sha256:61229ab3d623dde205f5f1c81f26d0fbd315d8462248f19f50d595fdffe1ab2e` ｜ 77 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
