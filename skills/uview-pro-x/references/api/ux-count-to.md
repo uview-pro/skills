@@ -2,11 +2,11 @@
 
 # ux-count-to API
 
-> 来源：`components/ux-count-to`（uview-pro-x v2.1.9）
+> 来源：`components/ux-count-to`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:198189cf2bd18787fc216a8a8748408bd408381a0c72d311da96e816fd9b816c`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only count-to`
 
-该组件一般用于需要滚动数字到某一个值的场景，目标要求是一个递增的值。
+让数字从起始值平滑滚动到目标值，可控制小数位与千位分隔，滚动到目标值时触发回调
 
 ## 属性
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| JsonObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
-| `start-val` / `startVal` | 开始的数值，默认从0增长到某一个数 | `number \| string` | `0` |
+| `start-val` / `startVal` | 起始数值，滚动开始时的值 | `number \| string` | `0` |
 | `end-val` / `endVal` | 要滚动的目标数值 | `number \| string` | `0` |
 | `duration` | 滚动到目标数值的动画持续时间，单位为毫秒（ms） | `number \| string` | `2000` |
 | `autoplay` | 设置数值后是否自动开始滚动 | `boolean` | `true` |

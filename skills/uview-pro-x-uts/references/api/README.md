@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x-uts v1.2.9 ｜ 全库 API 指纹 `sha256:61229ab3d623dde205f5f1c81f26d0fbd315d8462248f19f50d595fdffe1ab2e` ｜ 77 个组件
+> uview-pro-x-uts v1.2.12 ｜ 全库 API 指纹 `sha256:65a08ec60dcad0637692907be82ecf3bfd5e7f86f3961d146c95284c21d427a9` ｜ 78 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -50,11 +50,11 @@
 | 组件 | 说明 | v-model | 事件数 |
 | --- | --- | --- | --- |
 | [ux-circle-progress](./ux-circle-progress.md) | 展示操作或任务的当前进度，是一个圆形的进度条 | — | 0 |
-| [ux-count-down](./ux-count-down.md) | 该组件一般使用于某个活动的截止时间上，通过数字的变化，给用户明确的时间感受，提示用户进行某一个行为操作 | — | 2 |
-| [ux-count-to](./ux-count-to.md) | 该组件一般用于需要滚动数字到某一个值的场景，目标要求是一个递增的值 | — | 1 |
-| [ux-line-progress](./ux-line-progress.md) | 展示操作或任务的当前进度，比如上传文件，是一个线形的进度条 | — | 0 |
+| [ux-count-down](./ux-count-down.md) | 用于活动截止、秒杀等场景的倒计时展示：按天、时、分、秒分段渲染，也可用格式模板输出整段文本，结束时触发回调 | — | 2 |
+| [ux-count-to](./ux-count-to.md) | 让数字从起始值平滑滚动到目标值，可控制小数位与千位分隔，滚动到目标值时触发回调 | — | 1 |
+| [ux-line-progress](./ux-line-progress.md) | 以横向进度条展示任务完成百分比，支持主题色、条纹与宽度过渡动画，常用于上传、下载等进度反馈 | — | 0 |
 | [ux-qrcode](./ux-qrcode.md) | 基于 canvas 2D 的二维码，支持自定义颜色、定位符与数据点形状、中心 logo、静区宽度与状态覆盖层 | — | 2 |
-| [ux-swiper](./ux-swiper.md) | 该组件一般用于导航轮播，广告展示等场景，可开箱即用 | — | 2 |
+| [ux-swiper](./ux-swiper.md) | 图片内容轮播，支持多种指示器样式、3D 效果与自动播放，可自定义高度、圆角与标题 | — | 2 |
 
 ## 反馈
 
@@ -84,14 +84,14 @@
 | [ux-card](./ux-card.md) | 卡片组件一般用于多个列表条目，且风格统一的场景 | — | 4 |
 | [ux-col](./ux-col.md) | 与 ux-row 配套的栅格列：一行按总 12 栏均分，span 决定所占栏数、offset 决定左偏移 | — | 0 |
 | [ux-divider](./ux-divider.md) | 区隔内容的分割线，一般用于页面底部"没有更多"的提示 | — | 1 |
-| [ux-gap](./ux-gap.md) | 该组件一般用于内容块之间的用一个灰色块隔开的场景，方便用户风格统一，减少工作量 | — | 0 |
+| [ux-gap](./ux-gap.md) | 用于内容块之间插入一个间隔区块，统一块间距风格，减少重复样式代码 | — | 0 |
 | [ux-grid](./ux-grid.md) | 宫格组件一般用于同时展示多个同类项目的场景，可以给宫格的项目设置徽标组件(badge)，或者图标等，也可以扩展为左右滑动的轮播形式 | — | 1 |
 | [ux-grid-item](./ux-grid-item.md) | 宫格组件一般用于同时展示多个同类项目的场景，可以给宫格的项目设置徽标组件(badge)，或者图标等，也可以扩展为左右滑动的轮播形式 | — | 1 |
 | [ux-line](./ux-line.md) | 此组件一般用于显示一根线条，用于分隔内容块，有横向和竖向两种模式，且能设置0.5px线条，使用也很简单 | — | 0 |
 | [ux-row](./ux-row.md) | 栅格布局的行容器：gutter 统一控制列间隔（左右各一半下发到 ux-col），justify / align 控制列在行内的排布 | — | 0 |
-| [ux-safe-bottom](./ux-safe-bottom.md) | 这个适配，主要是针对IPhone X等一些底部带指示条的机型，指示条的操作区域与页面底部存在重合，容易导致用户误操作，因此我们需要针对这些机型进行底部安全区适配 | — | 0 |
+| [ux-safe-bottom](./ux-safe-bottom.md) | 针对 iPhone X 等底部带指示条的机型做安全区适配：在页面底部撑起指示条高度，避免操作区与系统手势区重叠 | — | 0 |
 | [ux-section](./ux-section.md) | 该组件一般用于分类信息有很多，但是限于篇幅只能列出一部分，让用户通过"查看更多"获得更多信息的场景，实际效果见演示 | — | 1 |
-| [ux-status-bar](./ux-status-bar.md) | 用于沉浸式状态栏适配，自动撑起系统状态栏高度 | — | 0 |
+| [ux-status-bar](./ux-status-bar.md) | 沉浸式状态栏适配：按系统状态栏高度自动撑起占位区，并可设置背景色 | — | 0 |
 | [ux-sticky](./ux-sticky.md) | 内容滚到距顶部 offsetTop 时固定在顶部，回滚时复位 | — | 2 |
 
 ## 导航
@@ -114,10 +114,16 @@
 
 | 组件 | 说明 | v-model | 事件数 |
 | --- | --- | --- | --- |
-| [ux-config-provider](./ux-config-provider.md) | 配置注入组件：初始化并响应主题、暗黑模式、国际化的切换，并把主题 CSS 变量下发到根节点 | — | 2 |
-| [ux-full-screen](./ux-full-screen.md) | 用于 App 弹窗遮盖导航栏和底部 tabbar，提示新版本升级内容 | — | 0 |
-| [ux-skeleton](./ux-skeleton.md) | 骨架屏一般用于页面在请求远程数据尚未完成时，页面用灰色块预显示本来的页面结构，给用户更好的体验 | — | 0 |
-| [ux-transition](./ux-transition.md) | 进出场动画封装：CSS transition 驱动显隐过渡（uni-app x App 端不支持 @keyframes，统一走 transition + 类切换范式） | — | 8 |
+| [ux-config-provider](./ux-config-provider.md) | 主题、暗黑模式与国际化的配置顶点：把当前配置下发给内部所有组件，并在切换时对外抛出事件 | — | 2 |
+| [ux-full-screen](./ux-full-screen.md) | 用于 App 端覆盖导航栏与 tabbar 的版本升级提示弹窗，挂载后自动弹起 | — | 0 |
+| [ux-skeleton](./ux-skeleton.md) | 数据加载完成前用灰色块预占页面结构，减少等待时的空白跳动 | — | 0 |
+| [ux-transition](./ux-transition.md) | 显隐过渡的通用底座：按预设动画名在进出场时播放过渡，并抛出进入、离开的全流程事件，供页面与组件复用 | — | 8 |
+
+## 未分组
+
+| 组件 | 说明 | v-model | 事件数 |
+| --- | --- | --- | --- |
+| [ux-verification-code](./ux-verification-code.md) | 考虑到用户实际发送验证码的场景，可能是一个按钮，也可能是一段文字，提示语各有不同，所以本组件不提供界面显示，只提供提示语，由用户将提示语嵌入到具体的场景 | — | 3 |
 
 ## 快照更新与版本升级流程
 

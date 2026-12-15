@@ -2,11 +2,11 @@
 
 # ux-safe-bottom API
 
-> 来源：`components/ux-safe-bottom`（uview-pro-x v2.1.9）
+> 来源：`components/ux-safe-bottom`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:4cf90d1d89f8bef1c8833b4f080f8dfc94f66d0c29bbb7e81f223033e69ad800`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only safe-bottom`
 
-这个适配，主要是针对IPhone X等一些底部带指示条的机型，指示条的操作区域与页面底部存在重合，容易导致用户误操作，因此我们需要针对这些机型进行底部安全区适配。
+针对 iPhone X 等底部带指示条的机型做安全区适配：在页面底部撑起指示条高度，避免操作区与系统手势区重叠
 
 ## 属性
 

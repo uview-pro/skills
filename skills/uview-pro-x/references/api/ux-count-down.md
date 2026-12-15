@@ -2,11 +2,11 @@
 
 # ux-count-down API
 
-> 来源：`components/ux-count-down`（uview-pro-x v2.1.9）
+> 来源：`components/ux-count-down`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:4797c41ead7d4ca3176a010a63ec91b7660d93383b20f1e5647880e19a03263e`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only count-down`
 
-该组件一般使用于某个活动的截止时间上，通过数字的变化，给用户明确的时间感受，提示用户进行某一个行为操作。
+用于活动截止、秒杀等场景的倒计时展示：按天、时、分、秒分段渲染，也可用格式模板输出整段文本，结束时触发回调
 
 ## 属性
 

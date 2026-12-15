@@ -79,6 +79,7 @@ flex: 1;
 | 20 | 原生组件配色 | 直接依赖 `picker-view` 自带的蒙层/指示器颜色（小程序、App 跟系统深色模式，H5 写死白色，均不跟应用主题） | 用 `mask-style` / `indicator-style` 按 `$u.color.*` 内联接管：MP+H5 可叠两层渐变；App 的 `background-image` 只支持单层三参数渐变，上下蒙层拆到 `mask-top-style` / `mask-bottom-style`，指示器还要 `background-color: transparent` 清掉自带高亮底色 |
 | 21 | 点击事件 | `@tap` | `@click` / `@click.stop`（部分小程序端 tap 与 click 并存，一次点击派发两次） |
 | 22 | 平台能力缺失 | 互补宏 `#ifdef A \|\| B` / `#ifndef A \|\| B` 二分，无能力分支静默 `return` | 「平台分支置顶 + `return`」隔离；无能力分支必须回传失败事件（如 `choose-fail`），选择类入口加防重入锁在 `complete` 解锁 |
+| 23 | 默认插槽承载 | `<text><slot /></text>` 直接用 `<text>` 包裹 `<slot />`（微信小程序渲染层不支持，插槽内容失去响应） | 小程序端用 `#ifdef MP` 的 `<view>` 承载 `<slot />`，纯文字兜底另起 `<text v-else>`；非小程序可保留 `<text>` 包裹以继承字号/颜色 |
 
 ## 症状 → 修法速查
 
@@ -108,6 +109,7 @@ flex: 1;
 | 图标不显示 | `name` 传了不存在的图标名 | 使用内置图标名 |
 | 支付宝小程序点一次选择弹两次面板 / 点了完全没反应 | 互补宏在支付宝端同时成立；无能力分支静默 `return` | 平台分支置顶 `return` + 防重入锁 + `choose-fail` 文案（见红线 21–22） |
 | 上传中再选文件没反应、新项卡在待传 | 用批次锁判定忙碌，单文件重试与父层替换 v-model 时失真 | 按数据事实判定：列表里存在 `status === 'uploading'` 即忙 |
+| 微信小程序端组件插槽内容失去响应（插槽内点击不触发、父层 setData 后文案不刷新） | 组件模板把 `<slot />` 直接嵌在 `<text>` 内，微信小程序渲染层不支持，插槽节点失联 | 小程序端改用 `<view>` 承载 `<slot />`（`#ifdef MP`），纯文字兜底放独立 `<text>` 分支；非小程序保留 `<text>` 包裹 |
 
 ## 平台差异提醒
 

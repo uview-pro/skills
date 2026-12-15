@@ -2,7 +2,7 @@
 
 # ux-cell-item API
 
-> 来源：`components/ux-cell-item`（uview-pro-x-uts v1.2.9）
+> 来源：`components/ux-cell-item`（uview-pro-x-uts v1.2.12）
 > API 指纹：`sha256:73015dcabcc98d55bf1955f5a6402cf65a23bf9206acf6ba06e9bd6190946e8e`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only cell-item`
 
@@ -41,7 +41,7 @@ cell单元格一般用于一组列表的情况，比如个人中心页，设置�
 
 | 事件 | 回调参数 | 说明 |
 | --- | --- | --- |
-| `@click` | `event: UniEvent` | - |
+| `@click` | `event: UniEvent` | 点击单元格时触发 |
 
 ## 插槽
 

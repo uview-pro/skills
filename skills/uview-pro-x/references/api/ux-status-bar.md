@@ -2,11 +2,11 @@
 
 # ux-status-bar API
 
-> 来源：`components/ux-status-bar`（uview-pro-x v2.1.9）
+> 来源：`components/ux-status-bar`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:d1b6c18f65d4b67718687635bdacdcc4bd69c8a79ddd736f77af34406d948f84`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only status-bar`
 
-用于沉浸式状态栏适配，自动撑起系统状态栏高度
+沉浸式状态栏适配：按系统状态栏高度自动撑起占位区，并可设置背景色
 
 ## 属性
 
@@ -36,7 +36,7 @@
 
 | 插槽名 | 说明 |
 | --- | --- |
-| `default` | - |
+| `default` | 状态栏区域内的自定义内容 |
 
 ## 外部样式类
 

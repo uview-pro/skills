@@ -2,11 +2,11 @@
 
 # ux-gap API
 
-> 来源：`components/ux-gap`（uview-pro-x-uts v1.2.9）
+> 来源：`components/ux-gap`（uview-pro-x-uts v1.2.12）
 > API 指纹：`sha256:1a32d2671314f278e02208f10516a000f104e0e7d37bec13308b75edf253edaa`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only gap`
 
-该组件一般用于内容块之间的用一个灰色块隔开的场景，方便用户风格统一，减少工作量
+用于内容块之间插入一个间隔区块，统一块间距风格，减少重复样式代码
 
 ## 属性
 
@@ -15,9 +15,9 @@
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| UTSJSONObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `bg-color` / `bgColor` | 背景颜色 | `string` | `'transparent'` |
-| `height` | 高度 | `string \| number` | `15` |
-| `margin-top` / `marginTop` | 与上一个组件的距离 | `string \| number` | `0` |
-| `margin-bottom` / `marginBottom` | 与下一个组件的距离 | `string \| number` | `0` |
+| `height` | 间隔槽高度（单位 px） | `string \| number` | `15` |
+| `margin-top` / `marginTop` | 与上一个组件的距离（单位 px） | `string \| number` | `0` |
+| `margin-bottom` / `marginBottom` | 与下一个组件的距离（单位 px） | `string \| number` | `0` |
 
 ## 双向绑定（v-model）
 

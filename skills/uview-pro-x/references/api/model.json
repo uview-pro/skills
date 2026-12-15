@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.9",
-  "libHash": "sha256:9d4719d5b33956760344423c0dbbce7214839a432523747b7fc201bcf09372ae",
+  "libVersion": "2.1.12",
+  "libHash": "sha256:5e4da247defc3e7c409c4706da56eb53f8a78c93569f449ce0052e6670fa2c51",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -1691,7 +1691,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "加载中显示的文案，不传时沿用按钮文本",
+          "desc": "加载中显示的文案，不传时沿用按钮文本；仅用默认插槽且未传 text 时保留插槽内容",
           "descFrom": "types"
         },
         {
@@ -2047,7 +2047,7 @@
       "slots": [
         {
           "name": "default",
-          "desc": "按钮纯文字内容，组件自动包在带色 text 内并着色（App/H5/小程序到齐），纯文字直接用默认插槽或 text 属性"
+          "desc": "按钮纯文字内容，组件自动包在带色 text 内并着色（App/H5/小程序到齐），纯文字直接用默认插槽或 text 属性；loading 且未传 loading-text/text 时插槽内容保留显示"
         },
         {
           "name": "content",
@@ -2867,7 +2867,7 @@
         {
           "name": "click",
           "payload": "event: UniEvent",
-          "desc": ""
+          "desc": "点击单元格时触发"
         }
       ],
       "models": [],
@@ -3188,7 +3188,7 @@
           "default": "999",
           "defaultKind": "literal",
           "required": false,
-          "desc": "最多能选中多少个 checkbox（默认500）",
+          "desc": "最多能选中多少个 checkbox（默认999）",
           "descFrom": "types"
         },
         {
@@ -4005,7 +4005,7 @@
     "ux-config-provider": {
       "name": "ux-config-provider",
       "dir": "components/ux-config-provider",
-      "description": "配置注入组件：初始化并响应主题、暗黑模式、国际化的切换，并把主题 CSS 变量下发到根节点",
+      "description": "主题、暗黑模式与国际化的配置顶点：把当前配置下发给内部所有组件，并在切换时对外抛出事件",
       "props": [
         {
           "name": "customStyle",
@@ -4110,7 +4110,7 @@
     "ux-count-down": {
       "name": "ux-count-down",
       "dir": "components/ux-count-down",
-      "description": "该组件一般使用于某个活动的截止时间上，通过数字的变化，给用户明确的时间感受，提示用户进行某一个行为操作。",
+      "description": "用于活动截止、秒杀等场景的倒计时展示：按天、时、分、秒分段渲染，也可用格式模板输出整段文本，结束时触发回调",
       "props": [
         {
           "name": "customStyle",
@@ -4438,7 +4438,7 @@
     "ux-count-to": {
       "name": "ux-count-to",
       "dir": "components/ux-count-to",
-      "description": "该组件一般用于需要滚动数字到某一个值的场景，目标要求是一个递增的值。",
+      "description": "让数字从起始值平滑滚动到目标值，可控制小数位与千位分隔，滚动到目标值时触发回调",
       "props": [
         {
           "name": "customStyle",
@@ -4479,7 +4479,7 @@
           "default": "0",
           "defaultKind": "literal",
           "required": false,
-          "desc": "开始的数值，默认从0增长到某一个数",
+          "desc": "起始数值，滚动开始时的值",
           "descFrom": "types"
         },
         {
@@ -6016,7 +6016,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "绑定的值",
+          "desc": "表单域 model 对象的属性名，validate、resetFields 依赖该字段",
           "descFrom": "types"
         },
         {
@@ -6252,7 +6252,7 @@
     "ux-full-screen": {
       "name": "ux-full-screen",
       "dir": "components/ux-full-screen",
-      "description": "用于 App 弹窗遮盖导航栏和底部 tabbar，提示新版本升级内容；组件挂载后自动弹起，取消与确认均执行返回上一页，标题不传取本地化默认文案",
+      "description": "用于 App 端覆盖导航栏与 tabbar 的版本升级提示弹窗，挂载后自动弹起；确认与取消都会返回上一页，标题不传时取语言包默认文案",
       "props": [
         {
           "name": "customStyle",
@@ -6351,7 +6351,7 @@
     "ux-gap": {
       "name": "ux-gap",
       "dir": "components/ux-gap",
-      "description": "该组件一般用于内容块之间的用一个灰色块隔开的场景，方便用户风格统一，减少工作量",
+      "description": "用于内容块之间插入一个间隔区块，统一块间距风格，减少重复样式代码",
       "props": [
         {
           "name": "customStyle",
@@ -6406,7 +6406,7 @@
           "default": "15",
           "defaultKind": "literal",
           "required": false,
-          "desc": "高度",
+          "desc": "间隔槽高度（单位 px）",
           "descFrom": "types"
         },
         {
@@ -6420,7 +6420,7 @@
           "default": "0",
           "defaultKind": "literal",
           "required": false,
-          "desc": "与上一个组件的距离",
+          "desc": "与上一个组件的距离（单位 px）",
           "descFrom": "types"
         },
         {
@@ -6434,7 +6434,7 @@
           "default": "0",
           "defaultKind": "literal",
           "required": false,
-          "desc": "与下一个组件的距离",
+          "desc": "与下一个组件的距离（单位 px）",
           "descFrom": "types"
         }
       ],
@@ -6856,12 +6856,8 @@
       "models": [],
       "slots": [
         {
-          "name": "默认插槽，可直传自定义字体图标的",
-          "desc": "unicode 字符；传入插槽时优先用插槽内容，未传时按 name 检索码点表渲染"
-        },
-        {
           "name": "default",
-          "desc": ""
+          "desc": "可直传自定义字体图标的 unicode 字符；传入插槽时优先用插槽内容，未传时按 name 检索码点表渲染"
         }
       ],
       "externalClasses": [
@@ -6873,7 +6869,7 @@
         "ImgMode": "'aspectFit' | 'aspectFill' | 'widthFix' | 'top' | 'bottom' | 'center' | 'scaleToFill'",
         "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:712a5497a70e67d9e025144ab083c32997fecad7dc6aaa07608b2986ad9db64e"
+      "apiHash": "sha256:1e784ead39535b330ed28bcd093eef4954d60e265d4e70aec9140d8fead06db4"
     },
     "ux-image": {
       "name": "ux-image",
@@ -8175,7 +8171,7 @@
     "ux-line-progress": {
       "name": "ux-line-progress",
       "dir": "components/ux-line-progress",
-      "description": "展示操作或任务的当前进度，比如上传文件，是一个线形的进度条。",
+      "description": "以横向进度条展示任务完成百分比，支持主题色、条纹与宽度过渡动画，常用于上传、下载等进度反馈",
       "props": [
         {
           "name": "customStyle",
@@ -12754,7 +12750,7 @@
     "ux-safe-bottom": {
       "name": "ux-safe-bottom",
       "dir": "components/ux-safe-bottom",
-      "description": "这个适配，主要是针对IPhone X等一些底部带指示条的机型，指示条的操作区域与页面底部存在重合，容易导致用户误操作，因此我们需要针对这些机型进行底部安全区适配。",
+      "description": "针对 iPhone X 等底部带指示条的机型做安全区适配：在页面底部撑起指示条高度，避免操作区与系统手势区重叠",
       "props": [
         {
           "name": "customStyle",
@@ -14178,7 +14174,7 @@
     "ux-skeleton": {
       "name": "ux-skeleton",
       "dir": "components/ux-skeleton",
-      "description": "骨架屏一般用于页面在请求远程数据尚未完成时，页面用灰色块预显示本来的页面结构，给用户更好的体验。",
+      "description": "数据加载完成前用灰色块预占页面结构，减少等待时的空白跳动",
       "props": [
         {
           "name": "customStyle",
@@ -14368,7 +14364,7 @@
       "slots": [
         {
           "name": "default",
-          "desc": ""
+          "desc": "加载完成后展示的真实内容"
         }
       ],
       "externalClasses": [
@@ -14722,7 +14718,7 @@
     "ux-status-bar": {
       "name": "ux-status-bar",
       "dir": "components/ux-status-bar",
-      "description": "用于沉浸式状态栏适配，自动撑起系统状态栏高度",
+      "description": "沉浸式状态栏适配：按系统状态栏高度自动撑起占位区，并可设置背景色",
       "props": [
         {
           "name": "customStyle",
@@ -14772,7 +14768,7 @@
       "slots": [
         {
           "name": "default",
-          "desc": ""
+          "desc": "状态栏区域内的自定义内容"
         }
       ],
       "externalClasses": [
@@ -15664,7 +15660,7 @@
     "ux-swiper": {
       "name": "ux-swiper",
       "dir": "components/ux-swiper",
-      "description": "该组件一般用于导航轮播，广告展示等场景，可开箱即用",
+      "description": "图片内容轮播，支持多种指示器样式、3D 效果与自动播放，可自定义高度、圆角与标题",
       "props": [
         {
           "name": "customStyle",
@@ -18441,7 +18437,7 @@
     "ux-transition": {
       "name": "ux-transition",
       "dir": "components/ux-transition",
-      "description": "进出场动画封装：CSS transition 驱动显隐过渡（uni-app x App 端不支持 @keyframes，统一走 transition + 类切换范式）。进出场用 v-if 两段式（先挂 DOM、隔一拍切终态类，保证起始态 先提交一帧），完成判定走时长定时器（App 端 transitionend 可能不触发，不可依赖）。通用显隐动画底座，供需要进出场过渡的组件复用。",
+      "description": "显隐过渡的通用底座：按预设动画名在进出场时播放过渡，并抛出进入、离开的全流程事件，供页面与组件复用",
       "props": [
         {
           "name": "customStyle",
@@ -18612,7 +18608,7 @@
       "slots": [
         {
           "name": "default",
-          "desc": ""
+          "desc": "需要过渡显隐的内容"
         }
       ],
       "externalClasses": [
@@ -19190,6 +19186,163 @@
         "UploadStatus": "'ready' | 'uploading' | 'success' | 'failed'"
       },
       "apiHash": "sha256:68c5b3f2a3cd8cbd9f0db71f8f859e8b6cc27514da478a13f216931ed17a087f"
+    },
+    "ux-verification-code": {
+      "name": "ux-verification-code",
+      "dir": "components/ux-verification-code",
+      "description": "考虑到用户实际发送验证码的场景，可能是一个按钮，也可能是一段文字，提示语各有不同，所以本组件不提供界面显示，只提供提示语，由用户将提示语嵌入到具体的场景",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "seconds",
+          "kebab": "seconds",
+          "type": "number | string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "60",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "倒计时所需的秒数，小于 1 时回退为 60",
+          "descFrom": "types"
+        },
+        {
+          "name": "startText",
+          "kebab": "start-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "开始前的提示语，为空时取语言包 uVerificationCode.startText",
+          "descFrom": "types"
+        },
+        {
+          "name": "changeText",
+          "kebab": "change-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "倒计时期间的提示语，优先用 {s} 占位剩余秒数，无 {s} 时回退替换首个 x/X；为空时取语言包 uVerificationCode.changeText",
+          "descFrom": "types"
+        },
+        {
+          "name": "endText",
+          "kebab": "end-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "倒计时结束的提示语，为空时取语言包 uVerificationCode.endText",
+          "descFrom": "types"
+        },
+        {
+          "name": "keepRunning",
+          "kebab": "keep-running",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否在 H5 刷新或各端返回再进入时继续倒计时",
+          "descFrom": "types"
+        },
+        {
+          "name": "uniqueKey",
+          "kebab": "unique-key",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "区分多个页面或多个倒计时组件本地存储的 key 前缀，仅 keepRunning 生效；多实例须传不同值",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "payload": "text: string",
+          "desc": "提示语变化时触发（开始、每秒、结束、重置），回调为当前提示文本"
+        },
+        {
+          "name": "start",
+          "payload": "",
+          "desc": "开始倒计时触发"
+        },
+        {
+          "name": "end",
+          "payload": "",
+          "desc": "结束倒计时触发"
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "start"
+        },
+        {
+          "name": "reset"
+        },
+        {
+          "name": "canGetCode"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:6592603897224ec7e6120ded52907f1d317a4ae257198977fd415ead03434136"
     }
   },
   "symbols": {
@@ -19957,14 +20110,14 @@
   },
   "errors": [],
   "stats": {
-    "components": 77,
-    "props": 1108,
-    "events": 148,
+    "components": 78,
+    "props": 1116,
+    "events": 151,
     "models": 33,
-    "slots": 78,
-    "methods": 75,
+    "slots": 77,
+    "methods": 78,
     "warnings": 0,
-    "requested": 82
+    "requested": 83
   },
   "unresolvedRefs": []
 }

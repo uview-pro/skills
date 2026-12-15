@@ -2,11 +2,11 @@
 
 # ux-skeleton API
 
-> 来源：`components/ux-skeleton`（uview-pro-x-uts v1.2.9）
+> 来源：`components/ux-skeleton`（uview-pro-x-uts v1.2.12）
 > API 指纹：`sha256:3d1f15b8c161209bf35a08c91d201f1038f895c1a4b81aca7175be120088c8f6`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only skeleton`
 
-骨架屏一般用于页面在请求远程数据尚未完成时，页面用灰色块预显示本来的页面结构，给用户更好的体验。
+数据加载完成前用灰色块预占页面结构，减少等待时的空白跳动
 
 ## 属性
 
@@ -38,7 +38,7 @@
 
 | 插槽名 | 说明 |
 | --- | --- |
-| `default` | - |
+| `default` | 加载完成后展示的真实内容 |
 
 ## 外部样式类
 

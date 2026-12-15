@@ -2,11 +2,11 @@
 
 # ux-line-progress API
 
-> 来源：`components/ux-line-progress`（uview-pro-x v2.1.9）
+> 来源：`components/ux-line-progress`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:fb6b370efe66cb4f6d1271658976af1bf6dfcb4f74e352d069775eda994d0a99`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only line-progress`
 
-展示操作或任务的当前进度，比如上传文件，是一个线形的进度条。
+以横向进度条展示任务完成百分比，支持主题色、条纹与宽度过渡动画，常用于上传、下载等进度反馈
 
 ## 属性
 

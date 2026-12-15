@@ -2,7 +2,7 @@
 
 # ux-form-item API
 
-> 来源：`components/ux-form-item`（uview-pro-x v2.1.9）
+> 来源：`components/ux-form-item`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:38d2055466b9e557bc354c06916ee25628d73f356acd2b7a2223a15b6017a1c7`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only form-item`
 
@@ -15,7 +15,7 @@
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| JsonObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `label` | input 的 label 提示语 | `string` | `''` |
-| `prop` | 绑定的值 | `string` | `''` |
+| `prop` | 表单域 model 对象的属性名，validate、resetFields 依赖该字段 | `string` | `''` |
 | `border-bottom` / `borderBottom` | 是否显示表单域的下划线边框 | `string \| boolean` | `''` |
 | `label-position` / `labelPosition` | label 的位置，left-左边，top-上边 | `string` | `''` |
 | `label-width` / `labelWidth` | label 的宽度，单位px | `string \| number` | `''` |

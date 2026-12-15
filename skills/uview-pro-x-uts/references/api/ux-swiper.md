@@ -2,11 +2,11 @@
 
 # ux-swiper API
 
-> 来源：`components/ux-swiper`（uview-pro-x-uts v1.2.9）
+> 来源：`components/ux-swiper`（uview-pro-x-uts v1.2.12）
 > API 指纹：`sha256:519dc8f7b60879bc9206d615ac646f2fd6be23572bb1177c7420cb708ba8babe`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only swiper`
 
-该组件一般用于导航轮播，广告展示等场景，可开箱即用
+图片内容轮播，支持多种指示器样式、3D 效果与自动播放，可自定义高度、圆角与标题
 
 ## 属性
 

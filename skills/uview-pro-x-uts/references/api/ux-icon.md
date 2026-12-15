@@ -2,8 +2,8 @@
 
 # ux-icon API
 
-> 来源：`components/ux-icon`（uview-pro-x-uts v1.2.9）
-> API 指纹：`sha256:0747ab67b0f4784047dd3bbcd804091d10bf95018192a268a837c528e2ed9438`
+> 来源：`components/ux-icon`（uview-pro-x-uts v1.2.12）
+> API 指纹：`sha256:859c229863b3e0a23a9637d86ca31577ef755ba288a9869abe4df2ce8c2c3897`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only icon`
 
 基于字体的图标集，包含了大多数常见场景的图标。
@@ -40,8 +40,7 @@
 
 | 插槽名 | 说明 |
 | --- | --- |
-| `默认插槽，可直传自定义字体图标的` | unicode 字符；传入插槽时优先用插槽内容，未传时按 name 检索码点表渲染 |
-| `default` | - |
+| `default` | 可直传自定义字体图标的 unicode 字符；传入插槽时优先用插槽内容，未传时按 name 检索码点表渲染 |
 
 ## 外部样式类
 

@@ -2,7 +2,7 @@
 
 # ux-button API
 
-> 来源：`components/ux-button`（uview-pro-x-uts v1.2.9）
+> 来源：`components/ux-button`（uview-pro-x-uts v1.2.12）
 > API 指纹：`sha256:7c2c7b815b2071720b29ceb08676e21a01fd5c4cdd8a0905dbdb7a9c7dcffc40`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only button`
 
@@ -32,7 +32,7 @@
 | `plain` | 按钮是否镂空 | `boolean` | `false` |
 | `disabled` | 是否禁止状态 | `boolean` | `false` |
 | `loading` | 是否加载中 | `boolean` | `false` |
-| `loading-text` / `loadingText` | 加载中显示的文案，不传时沿用按钮文本 | `string` | `''` |
+| `loading-text` / `loadingText` | 加载中显示的文案，不传时沿用按钮文本；仅用默认插槽且未传 text 时保留插槽内容 | `string` | `''` |
 | `loading-size` / `loadingSize` | 加载图标的大小，单位px，不传时按按钮尺寸自动匹配 | `string \| number` | `''` |
 | `scope` | 支付宝小程序，当 open-type 为 getAuthorize 时有效 | `ButtonScope`（`phoneNumber`｜`userInfo`） | `''` |
 | `open-type` / `openType` | 开放能力，详见 uni-app button 组件开放能力说明 | `ButtonOpenType`（`feedback`｜`share`｜`getUserInfo`｜`contact`｜`getPhoneNumber`｜`launchApp`｜`openSetting`｜`chooseAvatar`｜`getAuthorize`｜`lifestyle`｜`contactShare`｜`openGroupProfile`｜`openGuildProfile`｜`openPublicProfile`｜`shareMessageToFriend`｜`addFriend`｜`addColorSign`｜`addGroupApp`｜`addToFavorites`｜`chooseAddress`｜`chooseInvoiceTitle`｜`login`｜`subscribe`｜`favorite`｜`watchLater`｜`openProfile`｜`agreePrivacyAuthorization`） | `''` |
@@ -75,7 +75,7 @@
 
 | 插槽名 | 说明 |
 | --- | --- |
-| `default` | 按钮纯文字内容，组件自动包在带色 text 内并着色（App/H5/小程序到齐），纯文字直接用默认插槽或 text 属性 |
+| `default` | 按钮纯文字内容，组件自动包在带色 text 内并着色（App/H5/小程序到齐），纯文字直接用默认插槽或 text 属性；loading 且未传 loading-text/text 时插槽内容保留显示 |
 | `content` | 完全自定义按钮文字区（图标/view/富样式混排），原样放置、保留 icon 与 loading，插槽内文字需自行设置 color（App 端样式不继承） |
 
 ## 外部样式类

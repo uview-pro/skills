@@ -2,11 +2,11 @@
 
 # ux-full-screen API
 
-> 来源：`components/ux-full-screen`（uview-pro-x v2.1.9）
+> 来源：`components/ux-full-screen`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:b2a97c879e0ffc781e9352a728cb521e1c4c20c5c56501c1dee8e9769d51fa81`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only full-screen`
 
-用于 App 弹窗遮盖导航栏和底部 tabbar，提示新版本升级内容；组件挂载后自动弹起，取消与确认均执行返回上一页，标题不传取本地化默认文案
+用于 App 端覆盖导航栏与 tabbar 的版本升级提示弹窗，挂载后自动弹起；确认与取消都会返回上一页，标题不传时取语言包默认文案
 
 ## 属性
 

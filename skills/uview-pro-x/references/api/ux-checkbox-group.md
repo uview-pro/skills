@@ -2,7 +2,7 @@
 
 # ux-checkbox-group API
 
-> 来源：`components/ux-checkbox-group`（uview-pro-x v2.1.9）
+> 来源：`components/ux-checkbox-group`（uview-pro-x v2.1.12）
 > API 指纹：`sha256:458a17ea0d499b37a07b43f2db09fc4643a624f8162b936eb9ab0bed56468a5c`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only checkbox-group`
 
@@ -15,7 +15,7 @@
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| JsonObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `model-value` / `modelValue` | 绑定值，选中的复选框 name 组成的数组（支持 v-model 双向绑定） | `(string \| number)[]` | - |
-| `max` | 最多能选中多少个 checkbox（默认500） | `number` | `999` |
+| `max` | 最多能选中多少个 checkbox（默认999） | `number` | `999` |
 | `disabled` | 是否禁用所有 checkbox（默认false） | `boolean` | `false` |
 | `name` | 在表单内提交时的标识符 | `string \| boolean` | `''` |
 | `label-disabled` / `labelDisabled` | 是否禁止点击文本操作 checkbox（默认false） | `boolean` | `false` |
