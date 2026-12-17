@@ -2,8 +2,8 @@
 
 # ux-search API
 
-> 来源：`components/ux-search`（uview-pro-x-uts v1.2.12）
-> API 指纹：`sha256:ebb308f4c18df346c0f0b4de70809875112d801de5bb18050b51387d2644623d`
+> 来源：`components/ux-search`（uview-pro-x-uts v1.2.17）
+> API 指纹：`sha256:a0979be86c4d18a702358de7d1e3428577a434b8ad00d22c526d8e65939132bd`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only search`
 
 搜索组件，集成了常见搜索框所需功能，用户可以一键引入，开箱即用。
@@ -22,7 +22,8 @@
 | `focus` | 是否自动获得焦点 | `boolean` | `false` |
 | `show-action` / `showAction` | 是否显示右侧控件 | `boolean` | `true` |
 | `action-text` / `actionText` | 右侧控件文字 | `string` | `''` |
-| `action-style` / `actionStyle` | 右侧控件的样式，对象形式 | `UTSJSONObject` | - |
+| `action-style` / `actionStyle` | 右侧按钮盒样式（width/padding/background/borderRadius），width 同时作为展开动画目标宽度（数字按 px，默认50） | `UTSJSONObject` | - |
+| `action-text-style` / `actionTextStyle` | 右侧按钮文字样式（color/fontSize/fontWeight 等），使用 action 插槽时不生效 | `UTSJSONObject` | - |
 | `input-align` / `inputAlign` | 输入框内容水平对齐方式 | `InputAlign`（`left`｜`center`｜`right`） | `'left'` |
 | `input-style` / `inputStyle` | 自定义输入框样式，对象形式 | `UTSJSONObject` | - |
 | `disabled` | 是否启用输入框 | `boolean` | `false` |
@@ -58,7 +59,9 @@
 
 ## 插槽
 
-无插槽。
+| 插槽名 | 说明 |
+| --- | --- |
+| `action` | 右侧控件插槽，自定义右侧按钮内容（盒子样式仍由 action-style 控制，此时 action-text / action-text-style 不生效） |
 
 ## 外部样式类
 

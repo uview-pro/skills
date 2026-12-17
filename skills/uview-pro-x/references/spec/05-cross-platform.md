@@ -80,6 +80,8 @@ flex: 1;
 | 21 | 点击事件 | `@tap` | `@click` / `@click.stop`（部分小程序端 tap 与 click 并存，一次点击派发两次） |
 | 22 | 平台能力缺失 | 互补宏 `#ifdef A \|\| B` / `#ifndef A \|\| B` 二分，无能力分支静默 `return` | 「平台分支置顶 + `return`」隔离；无能力分支必须回传失败事件（如 `choose-fail`），选择类入口加防重入锁在 `complete` 解锁 |
 | 23 | 默认插槽承载 | `<text><slot /></text>` 直接用 `<text>` 包裹 `<slot />`（微信小程序渲染层不支持，插槽内容失去响应） | 小程序端用 `#ifdef MP` 的 `<view>` 承载 `<slot />`，纯文字兜底另起 `<text v-else>`；非小程序可保留 `<text>` 包裹以继承字号/颜色 |
+| 24 | 具名作用域插槽浮层 | 插槽内依赖 `width: 100%` / `flex: 1`，父级浮层 `flex-direction: row` + `align-items: center` | 小程序会给具名作用域插槽外包一层按内容定宽的 `uni__inherit_flex_box_style`，插槽内只剩绝对定位元素时宽度塌成 0；`#ifdef MP` 浮层改 `flex-direction: column; align-items: stretch`，App/H5 保持横排居中，插槽高度用固定值 |
+| 25 | 越界装饰 | 子元素 `position: absolute` + `left/right: 100%` 或负偏移，父级靠默认 `overflow` | 三端 `view` 默认 `overflow: hidden`（H5 演示工程 `reset.scss` 全局放开会掩盖问题）；在定位基准节点与 `flex: 1` 列节点都显式 `overflow: visible`，组件不依赖使用方 reset |
 
 ## 症状 → 修法速查
 
@@ -110,6 +112,8 @@ flex: 1;
 | 支付宝小程序点一次选择弹两次面板 / 点了完全没反应 | 互补宏在支付宝端同时成立；无能力分支静默 `return` | 平台分支置顶 `return` + 防重入锁 + `choose-fail` 文案（见红线 21–22） |
 | 上传中再选文件没反应、新项卡在待传 | 用批次锁判定忙碌，单文件重试与父层替换 v-model 时失真 | 按数据事实判定：列表里存在 `status === 'uploading'` 即忙 |
 | 微信小程序端组件插槽内容失去响应（插槽内点击不触发、父层 setData 后文案不刷新） | 组件模板把 `<slot />` 直接嵌在 `<text>` 内，微信小程序渲染层不支持，插槽节点失联 | 小程序端改用 `<view>` 承载 `<slot />`（`#ifdef MP`），纯文字兜底放独立 `<text>` 分支；非小程序保留 `<text>` 包裹 |
+| 小程序端具名插槽内容整体不可见（App / H5 正常） | 小程序给具名作用域插槽包一层按内容定宽的 flex 节点，插槽内只剩绝对定位元素时宽度塌成 0 | 浮层 `#ifdef MP` 改 `flex-direction: column; align-items: stretch`；关键高度用固定值，不依赖百分比链 |
+| 绝对定位在父盒外的单位/角标除 H5 外都不显示 | `view` 默认 `overflow: hidden` 裁掉越界部分；H5 演示工程 `reset.scss` 全局 `overflow: visible` 掩盖了问题 | 定位基准与 `flex: 1` 列节点都显式 `overflow: visible`，组件不依赖使用方 reset |
 
 ## 平台差异提醒
 

@@ -2,11 +2,11 @@
 
 # ux-tabbar API
 
-> 来源：`components/ux-tabbar`（uview-pro-x-uts v1.2.12）
-> API 指纹：`sha256:31bb9aea98597b5bc32b6c764311db78a0308ea6bdc735564484cb27a20c191f`
+> 来源：`components/ux-tabbar`（uview-pro-x-uts v1.2.17）
+> API 指纹：`sha256:e3bcff3a36de840580738e9cfd147ab1c13313fff1a95293cc1b9501b843ff8e`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only tabbar`
 
-自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、切换前拦截与安全区适配；配合 hide-tab-bar 可替代原生 tabbar，选中项通过 v-model 双向绑定
+自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、悬浮形态、毛玻璃材质、切换前拦截与安全区适配；配合 hide-tab-bar 可替代原生 tabbar，选中项通过 v-model 双向绑定
 
 ## 属性
 
@@ -28,6 +28,13 @@
 | `hide-tab-bar` / `hideTabBar` | 是否隐藏原生 tabbar | `boolean` | `true` |
 | `gap` | 图标和文字间距 | `string` | `'2px'` |
 | `text-size` / `textSize` | 文字大小 | `string` | `DEFAULT_TEXT_SIZE` |
+| `float` | 悬浮形态：左右留边、离底抬升、圆角、投影 | `boolean` | `false` |
+| `float-margin` / `floatMargin` | 悬浮时左右边距 | `string` | `'10%'` |
+| `float-bottom` / `floatBottom` | 悬浮时距底部安全区的距离 | `string` | `'30px'` |
+| `radius` | 圆角，空值时悬浮取 999px、非悬浮为 0；数值按 px 处理 | `string \| number` | `''` |
+| `shadow` | 是否显示投影，默认 true；非悬浮时投影落在屏幕外不可见 | `boolean` | `true` |
+| `glass` | 毛玻璃材质 | `boolean` | `false` |
+| `blur` | 毛玻璃模糊半径（px） | `number` | `7` |
 | `custom-class` / `customClass` | 自定义类名 | `string` | `''` |
 | `custom-style` / `customStyle` | 自定义样式 | `string \| UTSJSONObject` | `''` |
 

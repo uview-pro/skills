@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x v2.1.12 ｜ 全库 API 指纹 `sha256:5e4da247defc3e7c409c4706da56eb53f8a78c93569f449ce0052e6670fa2c51` ｜ 78 个组件
+> uview-pro-x v2.1.17 ｜ 全库 API 指纹 `sha256:c191b4d703abade2cf61ab02ce63cb321acef3b26dffb2838b135fe0a4320ba2` ｜ 79 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽/类型定义一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -28,6 +28,7 @@
 | --- | --- | --- | --- |
 | [ux-checkbox](./ux-checkbox.md) | 该组件需要搭配checkboxGroup组件使用，以便用户进行操作时，获得当前复选框组的选中情况 | `v-model` | 1 |
 | [ux-checkbox-group](./ux-checkbox-group.md) | 复选框组件一般用于需要多个选择的场景，该组件功能完整，使用方便 | `v-model` | 1 |
+| [ux-datetime-picker](./ux-datetime-picker.md) | 由 ux-popup 从底部弹出的日期时间选择器，内部使用原生 picker-view，支持 date-年月日 / time-时分 / datetime-年月日时分三种模式 | `v-model:show`、`v-model` | 3 |
 | [ux-form](./ux-form.md) | 此组件一般用于表单场景，可以配置Input输入框，Select弹出框，进行表单验证等 | — | 0 |
 | [ux-form-item](./ux-form-item.md) | 此组件一般用于表单场景，可以配置Input输入框，Select弹出框，进行表单验证等 | — | 0 |
 | [ux-input](./ux-input.md) | 此组件为一个输入框，默认没有边框和样式，是专门为配合表单组件ux-form而设计的，利用它可以快速实现表单验证，输入内容，下拉选择等功能 | `v-model` | 7 |
@@ -106,7 +107,7 @@
 | [ux-step](./ux-step.md) | 步骤条子组件，搭配 ux-steps 使用 | — | 0 |
 | [ux-steps](./ux-steps.md) | 该组件一般用于完成一个任务要分几个步骤，标识目前处于第几步的场景 | — | 0 |
 | [ux-subsection](./ux-subsection.md) | 横向分段选择器，内置 button-按钮式与 subsection-选项卡式两种外观：滑动条随选中项移动（animation 控制过渡），切换后通过 change 事件回传下标 | — | 1 |
-| [ux-tabbar](./ux-tabbar.md) | 自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、切换前拦截与安全区适配 | `v-model` | 1 |
+| [ux-tabbar](./ux-tabbar.md) | 自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、悬浮形态、毛玻璃材质、切换前拦截与安全区适配 | `v-model` | 1 |
 | [ux-tabs](./ux-tabs.md) | 该组件是一个 tabs 标签组件，标签多时可配置左右滑动，标签少时可禁止滑动 | — | 1 |
 
 ## 其他

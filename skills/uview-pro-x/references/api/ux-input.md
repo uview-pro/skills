@@ -2,8 +2,8 @@
 
 # ux-input API
 
-> 来源：`components/ux-input`（uview-pro-x v2.1.12）
-> API 指纹：`sha256:6219edac319e85ec5da308fae7b43219bd4925b3ff42436c490bf5049c4b49cf`
+> 来源：`components/ux-input`（uview-pro-x v2.1.17）
+> API 指纹：`sha256:f6fb3e452f497754b279ec715b7d8a7ba6252e48c77fd9f4da8564d8a13deb03`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only input`
 
 此组件为一个输入框，默认没有边框和样式，是专门为配合表单组件ux-form而设计的，利用它可以快速实现表单验证，输入内容，下拉选择等功能。
@@ -32,6 +32,7 @@
 | `password-icon` / `passwordIcon` | 密码类型时，是否显示右侧的密码图标(默认true) | `boolean` | `true` |
 | `border` | 边框形态(默认'none')：'surround'四周边框，'bottom'仅底边框，'none'无边框；true/false 为便捷别名(等价 'surround'/'none') | `boolean \| BorderType` | `'none'` |
 | `border-color` / `borderColor` | 输入框的边框颜色(默认var(--u-border-color)) | `string` | `''` |
+| `shape` | 输入框形状(默认'square')：'square'小圆角 4px，'round'胶囊；直角走 custom-style 内联 border-radius: 0 | `InputShape`（`square`｜`round`） | `'square'` |
 | `auto-height` / `autoHeight` | 是否自动增高输入区域，type为textarea时有效(默认true) | `boolean` | `true` |
 | `select-open` / `selectOpen` | type=select时，旋转右侧的图标，标识当前处于打开还是关闭select的状态 | `boolean` | `false` |
 | `height` | 高度，单位px | `number \| string` | `''` |
@@ -54,6 +55,7 @@
 | `BorderType` | `'surround' \| 'none' \| 'bottom'` |
 | `InputAlign` | `'left' \| 'center' \| 'right'` |
 | `InputConfirmType` | `'send' \| 'search' \| 'next' \| 'go' \| 'done'` |
+| `InputShape` | `'square' \| 'round'` |
 | `InputType` | `\| 'text' \| 'number' \| 'idcard' \| 'digit' \| 'password' \| 'textarea' \| 'phone' \| 'url' \| 'email' \| 'safe-password' \| 'name' \| 'nickname' \| 'bank-card' \| 'tel' \| 'select'` |
 | `JsonObject` | `Record<string, any>`（普通对象，任意键值、可嵌套；全库统一对象类型，含内联样式） |
 | `SizeType` | `'default' \| 'small' \| 'large'` |

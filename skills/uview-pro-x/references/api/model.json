@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.12",
-  "libHash": "sha256:5e4da247defc3e7c409c4706da56eb53f8a78c93569f449ce0052e6670fa2c51",
+  "libVersion": "2.1.17",
+  "libHash": "sha256:c191b4d703abade2cf61ab02ce63cb321acef3b26dffb2838b135fe0a4320ba2",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -4658,6 +4658,385 @@
       },
       "apiHash": "sha256:198189cf2bd18787fc216a8a8748408bd408381a0c72d311da96e816fd9b816c"
     },
+    "ux-datetime-picker": {
+      "name": "ux-datetime-picker",
+      "dir": "components/ux-datetime-picker",
+      "description": "由 ux-popup 从底部弹出的日期时间选择器，内部使用原生 picker-view，支持 date-年月日 / time-时分 / datetime-年月日时分三种模式；通过 v-model 绑定当前值与 v-model:show 控制显隐，startTime / endTime 限定可选范围，format 含 ss 时显示秒列；提供 header / prefix / indicator / suffix / footer 五个插槽自定义外观。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "mode",
+          "kebab": "mode",
+          "type": "DateTimePickerMode",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "date",
+              "time",
+              "datetime"
+            ]
+          },
+          "default": "'datetime'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "选择模式：date-年月日 | time-时分 | datetime-年月日时分，默认 datetime",
+          "descFrom": "types"
+        },
+        {
+          "name": "format",
+          "kebab": "format",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "值字符串格式，空则按 mode 取默认；含 ss 时显示秒列",
+          "descFrom": "types"
+        },
+        {
+          "name": "startTime",
+          "kebab": "start-time",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "最小可选时间，三种模式均生效（time 模式取时分秒部分）",
+          "descFrom": "types"
+        },
+        {
+          "name": "endTime",
+          "kebab": "end-time",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "最大可选时间，三种模式均生效（time 模式取时分秒部分）",
+          "descFrom": "types"
+        },
+        {
+          "name": "title",
+          "kebab": "title",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "默认头部标题（header 插槽替换头部时不生效）",
+          "descFrom": "types"
+        },
+        {
+          "name": "cancelText",
+          "kebab": "cancel-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "默认头部取消按钮文字，空则取语言包",
+          "descFrom": "types"
+        },
+        {
+          "name": "confirmText",
+          "kebab": "confirm-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "默认头部确认按钮文字，空则取语言包",
+          "descFrom": "types"
+        },
+        {
+          "name": "cancelColor",
+          "kebab": "cancel-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "默认头部取消按钮颜色，空则取内容色",
+          "descFrom": "types"
+        },
+        {
+          "name": "confirmColor",
+          "kebab": "confirm-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "默认头部确认按钮颜色，空则取主题色",
+          "descFrom": "types"
+        },
+        {
+          "name": "showUnit",
+          "kebab": "show-unit",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否在选中行数值右侧常驻显示单位（年/月/日/时/分/秒），列内数字保持纯数字不跳动；使用 indicator 插槽时不生效，默认 true",
+          "descFrom": "types"
+        },
+        {
+          "name": "maskCloseAble",
+          "kebab": "mask-close-able",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否允许点击遮罩关闭，默认 true",
+          "descFrom": "types"
+        },
+        {
+          "name": "safeAreaInsetBottom",
+          "kebab": "safe-area-inset-bottom",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否开启底部安全区适配，默认 true",
+          "descFrom": "types"
+        },
+        {
+          "name": "zIndex",
+          "kebab": "z-index",
+          "type": "number | string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "弹出层级，0 回退全局 popup 层级，默认 0",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "confirm",
+          "payload": "result: DateTimePickerResult",
+          "desc": "点击确认时触发，携带 { value, timestamp, year, month, day, hour, minute, second }（同时写回 v-model 并收起弹窗）"
+        },
+        {
+          "name": "change",
+          "payload": "result: DateTimePickerResult",
+          "desc": "滚动选中变化时触发，携带 { value, timestamp, year, month, day, hour, minute, second }（不写回 v-model）"
+        },
+        {
+          "name": "cancel",
+          "payload": "",
+          "desc": "点击取消按钮时触发（不写回 v-model）；遮罩关闭只收起不触发"
+        }
+      ],
+      "models": [
+        {
+          "name": "show",
+          "channels": [
+            "defineModel"
+          ],
+          "propName": "show",
+          "updateEvent": "update:show",
+          "default": "false"
+        },
+        {
+          "name": "modelValue",
+          "channels": [
+            "defineModel"
+          ],
+          "propName": "modelValue",
+          "updateEvent": "update:modelValue",
+          "default": null
+        }
+      ],
+      "slots": [
+        {
+          "name": "header",
+          "desc": "头部栏（作用域为当前选中结果），存在时替换默认头部"
+        },
+        {
+          "name": "prefix",
+          "desc": "头部栏下方、滚轮上方的附加内容区（作用域为当前选中结果）"
+        },
+        {
+          "name": "indicator",
+          "desc": "选中行浮层（作用域为当前选中结果），存在时列内不再拼接单位、选中行文字由组件加蓝色加粗高亮（数值随列滚动，不在浮层重复渲染），浮层常显且透明底，用于放单位、标签等装饰内容"
+        },
+        {
+          "name": "suffix",
+          "desc": "滚轮下方、底部栏上方的附加内容区（作用域为当前选中结果）"
+        },
+        {
+          "name": "footer",
+          "desc": "底部操作栏（作用域为当前选中结果），默认不渲染"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "confirm"
+        },
+        {
+          "name": "cancel"
+        },
+        {
+          "name": "close"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "AlignType": "'top' | 'center' | 'bottom'",
+        "BackTopShape": "'square' | 'circle'",
+        "BadgeSize": "'default' | 'mini'",
+        "BeforeChangeInterceptor": "() => Promise<boolean> | boolean",
+        "BorderType": "'surround' | 'none' | 'bottom'",
+        "ButtonFormType": "'' | 'submit' | 'reset'",
+        "ButtonOpenType": "| 'feedback' | 'share' | 'getUserInfo' | 'contact' | 'getPhoneNumber' | 'launchApp' | 'openSetting' | 'chooseAvatar' | 'getAuthorize' | 'lifestyle' | 'contactShare' | 'openGroupProfile' | 'openGuildProfile' | 'openPublicProfile' | 'shareMessageToFriend' | 'addFriend' | 'addColorSign' | 'addGroupApp' | 'addToFavorites' | 'chooseAddress' | 'chooseInvoiceTitle' | 'login' | 'subscribe' | 'favorite' | 'watchLater' | 'openProfile' | 'agreePrivacyAuthorization'",
+        "ButtonScope": "'phoneNumber' | 'userInfo'",
+        "ButtonShape": "'square' | 'round' | 'circle'",
+        "ButtonSize": "SizeType",
+        "ButtonType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
+        "CalendarMode": "'date' | 'range'",
+        "CellItemArrowDirection": "'right' | 'up' | 'down'",
+        "ColorType": "| 'primary' | 'primaryDark' | 'primaryDisabled' | 'primaryLight' | 'bgColor' | 'bgWhite' | 'bgGrayLight' | 'bgGrayDark' | 'bgBlack' | 'info' | 'infoDark' | 'infoDisabled' | 'infoLight' | 'warning' | 'warningDark' | 'warningDisabled' | 'warningLight' | 'error' | 'errorDark' | 'errorDisabled' | 'errorLight' | 'success' | 'successDark' | 'successDisabled' | 'successLight' | 'mainColor' | 'contentColor' | 'tipsColor' | 'lightColor' | 'borderColor' | 'whiteColor' | 'blackColor' | 'dividerColor' | 'maskColor' | 'shadowColor'",
+        "DarkMode": "'auto' | 'light' | 'dark'",
+        "DateTimePickerMode": "'date' | 'time' | 'datetime'",
+        "DateTimePickerResult": "{ value: string; timestamp: number; year: number; month: number; day: number; hour: number; minute: number; second: number; }; export const ThemeType: ThemeType = 'primary'; export const SizeType: SizeType = 'default'; export const ImgMode: ImgMode = 'aspectFit'; export const Direction: Direction = 'horizontal'; export const DropdownDirection: DropdownDirection = 'down'; export const Sex: Sex = 'man'; export const Shape: Shape = 'square'; export const ButtonShape: ButtonShape = 'square'; export const ImageShape: ImageShape = 'square'; export const BackTopShape: BackTopShape = 'square'; export const Effect: Effect = 'linear'; export const TextAlign: TextAlign = 'left'; export const JustifyType: JustifyType = 'start'; export const AlignType: AlignType = 'top'; export const ScrollDirection: ScrollDirection = 'row'; export const PlayState: PlayState = 'play'; export const BadgeSize: BadgeSize = 'default'; export const ButtonType: ButtonType = 'primary'; export const ButtonSize: ButtonSize = 'default'; export const ButtonFormType: ButtonFormType = ''; export const ButtonScope: ButtonScope = 'phoneNumber'; export const ButtonOpenType: ButtonOpenType = 'feedback'; export const CalendarMode: CalendarMode = 'date'; export const CellItemArrowDirection: CellItemArrowDirection = 'right'; export const FormLabelPosition: FormLabelPosition = 'left'; export const FormRules: FormRules = new Map<string, FormRule[]>(); export const InputType: InputType = 'text'; export const InputAlign: InputAlign = 'left'; export const InputConfirmType: InputConfirmType = 'send'; export const InputLabelPosition: InputLabelPosition = 'left'; export const BorderType: BorderType = 'surround'; export const InputShape: InputShape = 'square'; export const FormErrorType: FormErrorType = 'message'; export const IconLabelPosition: IconLabelPosition = 'left'; export const LineDirection: LineDirection = 'row'; export const LineBorderStyle: LineBorderStyle = 'solid'; export const LoadmoreStatus: LoadmoreStatus = 'loadmore'; export const LoadmoreIconType: LoadmoreIconType = 'circle'; export const MessageInputMode: MessageInputMode = 'box'; export const NumberKeyboardMode: NumberKeyboardMode = 'number'; export const PickerMode: PickerMode = 'region'; export const PopupMode: PopupMode = 'left'; export const PopupCloseIconPos: PopupCloseIconPos = 'top-left'; export const BeforeChangeInterceptor: BeforeChangeInterceptor = (): boolean => true; export const RowJustify: RowJustify = 'start'; export const RowAlign: RowAlign = 'top'; export const SearchShape: SearchShape = 'square'; export const SelectMode: SelectMode = 'single-column'; export const StepMode: StepMode = 'dot'; export const StepDirection: StepDirection = 'row'; export const SubsectionMode: SubsectionMode = 'button'; export const SwiperMode: SwiperMode = 'round'; export const SwiperIndicatorPosition: SwiperIndicatorPosition = 'topLeft'; export const TabsSwiperAutoCenterMode: TabsSwiperAutoCenterMode = 'window'; export const TagMode: TagMode = 'light'; export const TagShape: TagShape = 'square'; export const TagSize: TagSize = 'default'; export const EmptyMode: EmptyMode = 'cart'; export const ToastPosition: ToastPosition = 'top'; export const UploadSizeType: UploadSizeType = 'original'; export const UploadSourceType: UploadSourceType = 'album'; export const UploadAccept: UploadAccept = 'image'; export const UploadMode: UploadMode = 'grid'; export const UploadFileType: UploadFileType = 'image'; export const UploadStatus: UploadStatus = 'ready'; export const UploadRejectReason: UploadRejectReason = 'size'; export const FabPosition: FabPosition = 'left-top'; export const FabDirection: FabDirection = 'top'; export const TransitionPreset: TransitionPreset = 'fade'; export const JsonObject: JsonObject = {}; export const ColorType: ColorType = 'primary'; export const DarkMode: DarkMode = 'auto'; export const UViewProXThemeOptions: Array<Theme> = new Array<Theme>(); export const PaginationDirection: PaginationDirection = 'prev'; export const DateTimePickerMode: DateTimePickerMode = 'datetime'; export const DateTimePickerValue: DateTimePickerValue = ''",
+        "DateTimePickerValue": "string | number",
+        "Direction": "'horizontal' | 'vertical'",
+        "DropdownDirection": "'down' | 'up'",
+        "Effect": "'linear' | 'ease' | 'ease-in' | 'ease-in-out' | 'ease-out' | 'step-start' | 'step-end'",
+        "EmptyMode": "| 'cart' | 'page' | 'search' | 'address' | 'wifi' | 'order' | 'coupon' | 'favor' | 'permission' | 'history' | 'news' | 'message' | 'list' | 'data'",
+        "FabDirection": "'top' | 'bottom' | 'left' | 'right'",
+        "FabPosition": "| 'left-top' | 'right-top' | 'left-bottom' | 'right-bottom' | 'left-center' | 'right-center' | 'top-center' | 'bottom-center'",
+        "FormErrorType": "'message' | 'border' | 'border-bottom' | 'none' | 'toast'",
+        "FormLabelPosition": "'left' | 'top'",
+        "FormRule": "{ required?: boolean; message?: string; trigger?: string; min?: number; max?: number; pattern?: RegExp; validator?: (value: any | null) => boolean | string; }",
+        "FormRules": "Map<string, FormRule[]>",
+        "IconLabelPosition": "'left' | 'top' | 'right' | 'bottom'",
+        "ImageShape": "'square' | 'circle'",
+        "ImgMode": "'aspectFit' | 'aspectFill' | 'widthFix' | 'top' | 'bottom' | 'center' | 'scaleToFill'",
+        "InputAlign": "'left' | 'center' | 'right'",
+        "InputConfirmType": "'send' | 'search' | 'next' | 'go' | 'done'",
+        "InputLabelPosition": "'left' | 'top'",
+        "InputShape": "'square' | 'round'",
+        "InputType": "| 'text' | 'number' | 'idcard' | 'digit' | 'password' | 'textarea' | 'phone' | 'url' | 'email' | 'safe-password' | 'name' | 'nickname' | 'bank-card' | 'tel' | 'select'",
+        "JsonObject": "Record<string, any>",
+        "JustifyType": "'start' | 'end' | 'center' | 'around' | 'between'",
+        "LineBorderStyle": "'solid' | 'dashed' | 'dotted'",
+        "LineDirection": "'row' | 'column'",
+        "LoadmoreIconType": "'circle' | 'flower'",
+        "LoadmoreStatus": "'loadmore' | 'loading' | 'nomore'",
+        "MessageInputMode": "'box' | 'bottomLine' | 'middleLine'",
+        "NumberKeyboardMode": "'number' | 'card'",
+        "PaginationDirection": "'prev' | 'next'",
+        "PickerMode": "'region' | 'time' | 'selector' | 'multiSelector'",
+        "PlayState": "'play' | 'paused'",
+        "PopupCloseIconPos": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+        "PopupMode": "'left' | 'right' | 'top' | 'bottom' | 'center'",
+        "RowAlign": "'top' | 'center' | 'bottom'",
+        "RowJustify": "| 'start' | 'flex-start' | 'end' | 'flex-end' | 'center' | 'around' | 'space-around' | 'between' | 'space-between'",
+        "ScrollDirection": "'row' | 'column'",
+        "SearchShape": "'square' | 'round'",
+        "SelectMode": "'single-column' | 'mutil-column' | 'mutil-column-auto'",
+        "Sex": "'man' | 'woman'",
+        "Shape": "'square' | 'round' | 'circle'",
+        "SizeType": "'default' | 'small' | 'large'",
+        "StepDirection": "'row' | 'column'",
+        "StepMode": "'dot' | 'number'",
+        "SubsectionMode": "'button' | 'subsection'",
+        "SwiperIndicatorPosition": "| 'topLeft' | 'topCenter' | 'topRight' | 'bottomLeft' | 'bottomCenter' | 'bottomRight'",
+        "SwiperMode": "'round' | 'dot' | 'rect' | 'number' | 'none'",
+        "TabsSwiperAutoCenterMode": "'window'",
+        "TagMode": "'light' | 'dark' | 'plain'",
+        "TagShape": "'square' | 'round' | 'roundLeft' | 'roundRight'",
+        "TagSize": "'default' | 'mini'",
+        "TextAlign": "'left' | 'center' | 'right'",
+        "Theme": "{ name: string; label?: string | null; description?: string | null; color: ThemeColor; darkColor?: ThemeColor | null; css?: JsonObject | null; darkCss?: JsonObject | null; }",
+        "ThemeColor": "{ primary?: string | null; primaryDark?: string | null; primaryDisabled?: string | null; primaryLight?: string | null; success?: string | null; successDark?: string | null; successDisabled?: string | null; successLight?: string | null; warning?: string | null; warningDark?: string | null; warningDisabled?: string | null; warningLight?: string | null; error?: string | null; errorDark?: string | null; errorDisabled?: string | null; errorLight?: string | null; info?: string | null; infoDark?: string | null; infoDisabled?: string | null; infoLight?: string | null; whiteColor?: string | null; blackColor?: string | null; mainColor?: string | null; contentColor?: string | null; tipsColor?: string | null; lightColor?: string | null; borderColor?: string | null; dividerColor?: string | null; maskColor?: string | null; shadowColor?: string | null; bgColor?: string | null; bgWhite?: string | null; bgGrayLight?: string | null; bgGrayDark?: string | null; bgBlack?: string | null; }",
+        "ThemeType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
+        "Themes": "{ themes: Theme[]; defaultTheme?: string; defaultDarkMode?: DarkMode; isForce?: boolean; }",
+        "ToastPosition": "'top' | 'center' | 'bottom'",
+        "TransitionPreset": "| 'fade' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'zoom-in' | 'zoom-out'",
+        "UViewProXThemeOptions": "ThemeColor | Theme[] | Themes",
+        "UploadAccept": "'image' | 'video' | 'media' | 'file' | 'all'",
+        "UploadFileType": "'image' | 'video' | 'file'",
+        "UploadMode": "'grid' | 'list' | 'none'",
+        "UploadRejectReason": "'size' | 'type' | 'count'",
+        "UploadSizeType": "'original' | 'compressed'",
+        "UploadSourceType": "'album' | 'camera'",
+        "UploadStatus": "'ready' | 'uploading' | 'success' | 'failed'"
+      },
+      "apiHash": "sha256:6ec80a01ea3251c13b8f15dcca38fe3d2965db523abe742dcda5eec5a5348832"
+    },
     "ux-divider": {
       "name": "ux-divider",
       "dir": "components/ux-divider",
@@ -5438,86 +5817,10 @@
       ],
       "warnings": [],
       "typeDefs": {
-        "AlignType": "'top' | 'center' | 'bottom'",
-        "BackTopShape": "'square' | 'circle'",
-        "BadgeSize": "'default' | 'mini'",
-        "BeforeChangeInterceptor": "() => Promise<boolean> | boolean",
-        "BorderType": "'surround' | 'none' | 'bottom'",
-        "ButtonFormType": "'' | 'submit' | 'reset'",
-        "ButtonOpenType": "| 'feedback' | 'share' | 'getUserInfo' | 'contact' | 'getPhoneNumber' | 'launchApp' | 'openSetting' | 'chooseAvatar' | 'getAuthorize' | 'lifestyle' | 'contactShare' | 'openGroupProfile' | 'openGuildProfile' | 'openPublicProfile' | 'shareMessageToFriend' | 'addFriend' | 'addColorSign' | 'addGroupApp' | 'addToFavorites' | 'chooseAddress' | 'chooseInvoiceTitle' | 'login' | 'subscribe' | 'favorite' | 'watchLater' | 'openProfile' | 'agreePrivacyAuthorization'",
-        "ButtonScope": "'phoneNumber' | 'userInfo'",
-        "ButtonShape": "'square' | 'round' | 'circle'",
-        "ButtonSize": "SizeType",
-        "ButtonType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
-        "CalendarMode": "'date' | 'range'",
-        "CellItemArrowDirection": "'right' | 'up' | 'down'",
-        "ColorType": "| 'primary' | 'primaryDark' | 'primaryDisabled' | 'primaryLight' | 'bgColor' | 'bgWhite' | 'bgGrayLight' | 'bgGrayDark' | 'bgBlack' | 'info' | 'infoDark' | 'infoDisabled' | 'infoLight' | 'warning' | 'warningDark' | 'warningDisabled' | 'warningLight' | 'error' | 'errorDark' | 'errorDisabled' | 'errorLight' | 'success' | 'successDark' | 'successDisabled' | 'successLight' | 'mainColor' | 'contentColor' | 'tipsColor' | 'lightColor' | 'borderColor' | 'whiteColor' | 'blackColor' | 'dividerColor' | 'maskColor' | 'shadowColor'",
-        "DarkMode": "'auto' | 'light' | 'dark'",
-        "Direction": "'horizontal' | 'vertical'",
-        "DropdownDirection": "'down' | 'up'",
-        "DropdownOption": "{ label: string; title?: string; value: string | number; disabled?: boolean; }; export const ThemeType: ThemeType = 'primary'; export const SizeType: SizeType = 'default'; export const ImgMode: ImgMode = 'aspectFit'; export const Direction: Direction = 'horizontal'; export const DropdownDirection: DropdownDirection = 'down'; export const Sex: Sex = 'man'; export const Shape: Shape = 'square'; export const ButtonShape: ButtonShape = 'square'; export const ImageShape: ImageShape = 'square'; export const BackTopShape: BackTopShape = 'square'; export const Effect: Effect = 'linear'; export const TextAlign: TextAlign = 'left'; export const JustifyType: JustifyType = 'start'; export const AlignType: AlignType = 'top'; export const ScrollDirection: ScrollDirection = 'row'; export const PlayState: PlayState = 'play'; export const BadgeSize: BadgeSize = 'default'; export const ButtonType: ButtonType = 'primary'; export const ButtonSize: ButtonSize = 'default'; export const ButtonFormType: ButtonFormType = ''; export const ButtonScope: ButtonScope = 'phoneNumber'; export const ButtonOpenType: ButtonOpenType = 'feedback'; export const CalendarMode: CalendarMode = 'date'; export const CellItemArrowDirection: CellItemArrowDirection = 'right'; export const FormLabelPosition: FormLabelPosition = 'left'; export const FormRules: FormRules = new Map<string, FormRule[]>(); export const InputType: InputType = 'text'; export const InputAlign: InputAlign = 'left'; export const InputConfirmType: InputConfirmType = 'send'; export const InputLabelPosition: InputLabelPosition = 'left'; export const BorderType: BorderType = 'surround'; export const FormErrorType: FormErrorType = 'message'; export const IconLabelPosition: IconLabelPosition = 'left'; export const LineDirection: LineDirection = 'row'; export const LineBorderStyle: LineBorderStyle = 'solid'; export const LoadmoreStatus: LoadmoreStatus = 'loadmore'; export const LoadmoreIconType: LoadmoreIconType = 'circle'; export const MessageInputMode: MessageInputMode = 'box'; export const NumberKeyboardMode: NumberKeyboardMode = 'number'; export const PickerMode: PickerMode = 'region'; export const PopupMode: PopupMode = 'left'; export const PopupCloseIconPos: PopupCloseIconPos = 'top-left'; export const BeforeChangeInterceptor: BeforeChangeInterceptor = (): boolean => true; export const RowJustify: RowJustify = 'start'; export const RowAlign: RowAlign = 'top'; export const SearchShape: SearchShape = 'square'; export const SelectMode: SelectMode = 'single-column'; export const StepMode: StepMode = 'dot'; export const StepDirection: StepDirection = 'row'; export const SubsectionMode: SubsectionMode = 'button'; export const SwiperMode: SwiperMode = 'round'; export const SwiperIndicatorPosition: SwiperIndicatorPosition = 'topLeft'; export const TabsSwiperAutoCenterMode: TabsSwiperAutoCenterMode = 'window'; export const TagMode: TagMode = 'light'; export const TagShape: TagShape = 'square'; export const TagSize: TagSize = 'default'; export const EmptyMode: EmptyMode = 'cart'; export const ToastPosition: ToastPosition = 'top'; export const UploadSizeType: UploadSizeType = 'original'; export const UploadSourceType: UploadSourceType = 'album'; export const UploadAccept: UploadAccept = 'image'; export const UploadMode: UploadMode = 'grid'; export const UploadFileType: UploadFileType = 'image'; export const UploadStatus: UploadStatus = 'ready'; export const UploadRejectReason: UploadRejectReason = 'size'; export const FabPosition: FabPosition = 'left-top'; export const FabDirection: FabDirection = 'top'; export const TransitionPreset: TransitionPreset = 'fade'; export const JsonObject: JsonObject = {}; export const ColorType: ColorType = 'primary'; export const DarkMode: DarkMode = 'auto'; export const UViewProXThemeOptions: Array<Theme> = new Array<Theme>(); export const PaginationDirection: PaginationDirection = 'prev'",
-        "Effect": "'linear' | 'ease' | 'ease-in' | 'ease-in-out' | 'ease-out' | 'step-start' | 'step-end'",
-        "EmptyMode": "| 'cart' | 'page' | 'search' | 'address' | 'wifi' | 'order' | 'coupon' | 'favor' | 'permission' | 'history' | 'news' | 'message' | 'list' | 'data'",
-        "FabDirection": "'top' | 'bottom' | 'left' | 'right'",
-        "FabPosition": "| 'left-top' | 'right-top' | 'left-bottom' | 'right-bottom' | 'left-center' | 'right-center' | 'top-center' | 'bottom-center'",
-        "FormErrorType": "'message' | 'border' | 'border-bottom' | 'none' | 'toast'",
-        "FormLabelPosition": "'left' | 'top'",
-        "FormRule": "{ required?: boolean; message?: string; trigger?: string; min?: number; max?: number; pattern?: RegExp; validator?: (value: any | null) => boolean | string; }",
-        "FormRules": "Map<string, FormRule[]>",
-        "IconLabelPosition": "'left' | 'top' | 'right' | 'bottom'",
-        "ImageShape": "'square' | 'circle'",
-        "ImgMode": "'aspectFit' | 'aspectFill' | 'widthFix' | 'top' | 'bottom' | 'center' | 'scaleToFill'",
-        "InputAlign": "'left' | 'center' | 'right'",
-        "InputConfirmType": "'send' | 'search' | 'next' | 'go' | 'done'",
-        "InputLabelPosition": "'left' | 'top'",
-        "InputType": "| 'text' | 'number' | 'idcard' | 'digit' | 'password' | 'textarea' | 'phone' | 'url' | 'email' | 'safe-password' | 'name' | 'nickname' | 'bank-card' | 'tel' | 'select'",
-        "JsonObject": "Record<string, any>",
-        "JustifyType": "'start' | 'end' | 'center' | 'around' | 'between'",
-        "LineBorderStyle": "'solid' | 'dashed' | 'dotted'",
-        "LineDirection": "'row' | 'column'",
-        "LoadmoreIconType": "'circle' | 'flower'",
-        "LoadmoreStatus": "'loadmore' | 'loading' | 'nomore'",
-        "MessageInputMode": "'box' | 'bottomLine' | 'middleLine'",
-        "NumberKeyboardMode": "'number' | 'card'",
-        "PaginationDirection": "'prev' | 'next'",
-        "PickerMode": "'region' | 'time' | 'selector' | 'multiSelector'",
-        "PlayState": "'play' | 'paused'",
-        "PopupCloseIconPos": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
-        "PopupMode": "'left' | 'right' | 'top' | 'bottom' | 'center'",
-        "RowAlign": "'top' | 'center' | 'bottom'",
-        "RowJustify": "| 'start' | 'flex-start' | 'end' | 'flex-end' | 'center' | 'around' | 'space-around' | 'between' | 'space-between'",
-        "ScrollDirection": "'row' | 'column'",
-        "SearchShape": "'square' | 'round'",
-        "SelectMode": "'single-column' | 'mutil-column' | 'mutil-column-auto'",
-        "Sex": "'man' | 'woman'",
-        "Shape": "'square' | 'round' | 'circle'",
-        "SizeType": "'default' | 'small' | 'large'",
-        "StepDirection": "'row' | 'column'",
-        "StepMode": "'dot' | 'number'",
-        "SubsectionMode": "'button' | 'subsection'",
-        "SwiperIndicatorPosition": "| 'topLeft' | 'topCenter' | 'topRight' | 'bottomLeft' | 'bottomCenter' | 'bottomRight'",
-        "SwiperMode": "'round' | 'dot' | 'rect' | 'number' | 'none'",
-        "TabsSwiperAutoCenterMode": "'window'",
-        "TagMode": "'light' | 'dark' | 'plain'",
-        "TagShape": "'square' | 'round' | 'roundLeft' | 'roundRight'",
-        "TagSize": "'default' | 'mini'",
-        "TextAlign": "'left' | 'center' | 'right'",
-        "Theme": "{ name: string; label?: string | null; description?: string | null; color: ThemeColor; darkColor?: ThemeColor | null; css?: JsonObject | null; darkCss?: JsonObject | null; }",
-        "ThemeColor": "{ primary?: string | null; primaryDark?: string | null; primaryDisabled?: string | null; primaryLight?: string | null; success?: string | null; successDark?: string | null; successDisabled?: string | null; successLight?: string | null; warning?: string | null; warningDark?: string | null; warningDisabled?: string | null; warningLight?: string | null; error?: string | null; errorDark?: string | null; errorDisabled?: string | null; errorLight?: string | null; info?: string | null; infoDark?: string | null; infoDisabled?: string | null; infoLight?: string | null; whiteColor?: string | null; blackColor?: string | null; mainColor?: string | null; contentColor?: string | null; tipsColor?: string | null; lightColor?: string | null; borderColor?: string | null; dividerColor?: string | null; maskColor?: string | null; shadowColor?: string | null; bgColor?: string | null; bgWhite?: string | null; bgGrayLight?: string | null; bgGrayDark?: string | null; bgBlack?: string | null; }",
-        "ThemeType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
-        "Themes": "{ themes: Theme[]; defaultTheme?: string; defaultDarkMode?: DarkMode; isForce?: boolean; }",
-        "ToastPosition": "'top' | 'center' | 'bottom'",
-        "TransitionPreset": "| 'fade' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'zoom-in' | 'zoom-out'",
-        "UViewProXThemeOptions": "ThemeColor | Theme[] | Themes",
-        "UploadAccept": "'image' | 'video' | 'media' | 'file' | 'all'",
-        "UploadFileType": "'image' | 'video' | 'file'",
-        "UploadMode": "'grid' | 'list' | 'none'",
-        "UploadRejectReason": "'size' | 'type' | 'count'",
-        "UploadSizeType": "'original' | 'compressed'",
-        "UploadSourceType": "'album' | 'camera'",
-        "UploadStatus": "'ready' | 'uploading' | 'success' | 'failed'"
+        "DropdownOption": "{ label: string; title?: string; value: string | number; disabled?: boolean; }",
+        "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:95a5e05fa9e7314eef3325472bff17f3be0a2a4f3ccb8e09cf72b973656a66d0"
+      "apiHash": "sha256:177f2626dfd4a60093de03520eff6486c9796020560a9dcbbfddf936620fbf15"
     },
     "ux-empty": {
       "name": "ux-empty",
@@ -7501,6 +7804,23 @@
           "descFrom": "types"
         },
         {
+          "name": "shape",
+          "kebab": "shape",
+          "type": "InputShape",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "square",
+              "round"
+            ]
+          },
+          "default": "'square'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "输入框形状(默认'square')：'square'小圆角 4px，'round'胶囊；直角走 custom-style 内联 border-radius: 0",
+          "descFrom": "types"
+        },
+        {
           "name": "autoHeight",
           "kebab": "auto-height",
           "type": "boolean",
@@ -7737,11 +8057,12 @@
         "BorderType": "'surround' | 'none' | 'bottom'",
         "InputAlign": "'left' | 'center' | 'right'",
         "InputConfirmType": "'send' | 'search' | 'next' | 'go' | 'done'",
+        "InputShape": "'square' | 'round'",
         "InputType": "| 'text' | 'number' | 'idcard' | 'digit' | 'password' | 'textarea' | 'phone' | 'url' | 'email' | 'safe-password' | 'name' | 'nickname' | 'bank-card' | 'tel' | 'select'",
         "JsonObject": "Record<string, any>",
         "SizeType": "'default' | 'small' | 'large'"
       },
-      "apiHash": "sha256:6219edac319e85ec5da308fae7b43219bd4925b3ff42436c490bf5049c4b49cf"
+      "apiHash": "sha256:f6fb3e452f497754b279ec715b7d8a7ba6252e48c77fd9f4da8564d8a13deb03"
     },
     "ux-keyboard": {
       "name": "ux-keyboard",
@@ -12953,7 +13274,21 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "右侧控件的样式，对象形式",
+          "desc": "右侧按钮盒样式（width/padding/background/borderRadius），width 同时作为展开动画目标宽度（数字按 px，默认50）",
+          "descFrom": "types"
+        },
+        {
+          "name": "actionTextStyle",
+          "kebab": "action-text-style",
+          "type": "JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "右侧按钮文字样式（color/fontSize/fontWeight 等），使用 action 插槽时不生效",
           "descFrom": "types"
         },
         {
@@ -13197,7 +13532,12 @@
           "default": "''"
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "action",
+          "desc": "右侧控件插槽，自定义右侧按钮内容（盒子样式仍由 action-style 控制，此时 action-text / action-text-style 不生效）"
+        }
+      ],
       "externalClasses": [
         "custom-class"
       ],
@@ -13218,7 +13558,7 @@
         "JsonObject": "Record<string, any>",
         "SearchShape": "'square' | 'round'"
       },
-      "apiHash": "sha256:1a3efc61cbca31383a2fd5fc07158b45a54ede79f6574a33d418f92ae83d6bab"
+      "apiHash": "sha256:d24d4ccf8418e143cb731fed9cfe7f843597869944421990b59efc543cee62ac"
     },
     "ux-section": {
       "name": "ux-section",
@@ -16191,7 +16531,7 @@
     "ux-tabbar": {
       "name": "ux-tabbar",
       "dir": "components/ux-tabbar",
-      "description": "自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、切换前拦截与安全区适配；配合 hide-tab-bar 可替代原生 tabbar，选中项通过 v-model 双向绑定",
+      "description": "自定义底部导航栏，支持中部凸起按钮、徽标（含圆点）、悬浮形态、毛玻璃材质、切换前拦截与安全区适配；配合 hide-tab-bar 可替代原生 tabbar，选中项通过 v-model 双向绑定",
       "props": [
         {
           "name": "show",
@@ -16418,6 +16758,104 @@
           "descFrom": "types"
         },
         {
+          "name": "float",
+          "kebab": "float",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "悬浮形态：左右留边、离底抬升、圆角、投影",
+          "descFrom": "types"
+        },
+        {
+          "name": "floatMargin",
+          "kebab": "float-margin",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'20px'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "悬浮时左右边距",
+          "descFrom": "types"
+        },
+        {
+          "name": "floatBottom",
+          "kebab": "float-bottom",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'12px'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "悬浮时距底部安全区的距离",
+          "descFrom": "types"
+        },
+        {
+          "name": "radius",
+          "kebab": "radius",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "圆角，空值时悬浮取 999px、非悬浮为 0；数值按 px 处理",
+          "descFrom": "types"
+        },
+        {
+          "name": "shadow",
+          "kebab": "shadow",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示投影，默认 true；非悬浮时投影落在屏幕外不可见",
+          "descFrom": "types"
+        },
+        {
+          "name": "glass",
+          "kebab": "glass",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "毛玻璃材质",
+          "descFrom": "types"
+        },
+        {
+          "name": "blur",
+          "kebab": "blur",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "7",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "毛玻璃模糊半径（px）",
+          "descFrom": "types"
+        },
+        {
           "name": "customClass",
           "kebab": "custom-class",
           "type": "string",
@@ -16484,7 +16922,7 @@
         "JsonObject": "Record<string, any>",
         "TabbarItem": "{ iconPath?: string; selectedIconPath?: string; text?: string; pagePath?: string; midButton?: boolean; customIcon?: boolean | string; count?: number; isDot?: boolean; width?: string | number; iconSize?: string | number; textSize?: string | number; gap?: string | number; }"
       },
-      "apiHash": "sha256:34c378fde39c8fd254d50c1257823664414f67bcd9dd1680689ca43198cd6c03"
+      "apiHash": "sha256:0a460c52b0309333d734c926f012555fa613f7c11d097e8627a5578e56441ce3"
     },
     "ux-tabs": {
       "name": "ux-tabs",
@@ -19534,6 +19972,20 @@
         "dark"
       ]
     },
+    "DateTimePickerMode": {
+      "kind": "literalUnion",
+      "values": [
+        "date",
+        "time",
+        "datetime"
+      ]
+    },
+    "DateTimePickerResult": {
+      "kind": "object"
+    },
+    "DateTimePickerValue": {
+      "kind": "opaque"
+    },
     "Direction": {
       "kind": "literalUnion",
       "values": [
@@ -19681,6 +20133,13 @@
       "values": [
         "left",
         "top"
+      ]
+    },
+    "InputShape": {
+      "kind": "literalUnion",
+      "values": [
+        "square",
+        "round"
       ]
     },
     "InputType": {
@@ -20110,14 +20569,14 @@
   },
   "errors": [],
   "stats": {
-    "components": 78,
-    "props": 1116,
-    "events": 151,
-    "models": 33,
-    "slots": 77,
-    "methods": 78,
+    "components": 79,
+    "props": 1140,
+    "events": 154,
+    "models": 35,
+    "slots": 83,
+    "methods": 81,
     "warnings": 0,
-    "requested": 83
+    "requested": 84
   },
   "unresolvedRefs": []
 }

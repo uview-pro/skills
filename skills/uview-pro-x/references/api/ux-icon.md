@@ -2,7 +2,7 @@
 
 # ux-icon API
 
-> 来源：`components/ux-icon`（uview-pro-x v2.1.12）
+> 来源：`components/ux-icon`（uview-pro-x v2.1.17）
 > API 指纹：`sha256:1e784ead39535b330ed28bcd093eef4954d60e265d4e70aec9140d8fead06db4`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only icon`
 

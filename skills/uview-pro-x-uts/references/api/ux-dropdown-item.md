@@ -2,7 +2,7 @@
 
 # ux-dropdown-item API
 
-> 来源：`components/ux-dropdown-item`（uview-pro-x-uts v1.2.12）
+> 来源：`components/ux-dropdown-item`（uview-pro-x-uts v1.2.17）
 > API 指纹：`sha256:69262b538e7d0c811f3d4a30350487295e280fbc84fe7229be49e243b5e31d7d`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only dropdown-item`
 

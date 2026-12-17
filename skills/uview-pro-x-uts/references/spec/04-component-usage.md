@@ -46,6 +46,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-textarea` | 文本域 |
 | `ux-select` | 列选择器 |
 | `ux-picker` | 选择器 |
+| `ux-datetime-picker` | 日期时间选择器（`mode` 切 date / time / datetime，`format` 含 `ss` 时出现秒列；`v-model:show` + `v-model`，内置单位浮层与 header / indicator / suffix / footer 插槽） |
 | `ux-rate` | 评分 |
 | `ux-search` | 搜索框 |
 | `ux-number-box` | 步进器 |
@@ -170,7 +171,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 
 ## hooks 速查
 
-19 个 hooks 均从库入口导入。页面型（11 个）常用：
+20 个 hooks 均从库入口导入。页面型（11 个）常用：
 
 | hook | 签名与返回 | 用途 |
 |---|---|---|
@@ -191,7 +192,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 |---|---|---|
 | 页面型 | 11 | `useTheme`、`useLocale`、`useCountDown`、`useSafeArea`、`useWindowInfo`、`useDeviceInfo`、`usePageScroll`、`useDebounce`、`useThrottle`、`useRect`、`useRequest` |
 | 配置型 | 1 | `useConfig`（`config/` 组，应用层通常不需要） |
-| 组件内部型 | 7 | `useBEM`、`useStyle`、`useNotice`、`useTouch`、`useChildren`、`useParent`、`usePopup` |
+| 组件内部型 | 8 | `useBEM`、`useStyle`、`useNotice`、`useTouch`、`useChildren`、`useParent`、`usePopup`、`useVerificationCode` |
 
 **组件内部型 hook 不建议应用层直接调用**：它们依赖组件实例上下文（`getCurrentInstance`、provide / inject 层级、组件级 props），脱离 `ux-*` 组件使用行为不确定或遗留监听。
 
@@ -204,6 +205,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `useChildren` | 父子组件注入与注册（provide / inject） | 需要组件层级，页面无对应上下文 |
 | `useParent` | 子组件获取父组件实例 | 同上 |
 | `usePopup` | 弹层开关 / 动画状态机 | 与 `ux-popup` 内部结构绑定 |
+| `useVerificationCode` | 验证码倒计时状态（提示语、剩余秒数、续接与回调） | 供 `ux-verification-code` 内部使用，页面按需直接用 `ux-verification-code` 组件 |
 
 ## 网络请求与状态管理
 
