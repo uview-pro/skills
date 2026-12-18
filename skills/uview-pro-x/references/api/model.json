@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.17",
-  "libHash": "sha256:c191b4d703abade2cf61ab02ce63cb321acef3b26dffb2838b135fe0a4320ba2",
+  "libVersion": "2.1.19",
+  "libHash": "sha256:033d5ab4e2adb7277f08c9674b8c50d13c010248ea74e60ad21fc1b754e1e420",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -16779,10 +16779,10 @@
             "kind": "opaque",
             "values": null
           },
-          "default": "'20px'",
+          "default": "'16px'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "悬浮时左右边距",
+          "desc": "悬浮时左右边距，默认 16px",
           "descFrom": "types"
         },
         {
@@ -16796,7 +16796,7 @@
           "default": "'12px'",
           "defaultKind": "literal",
           "required": false,
-          "desc": "悬浮时距底部安全区的距离",
+          "desc": "悬浮时距底部安全区的距离，默认 12px",
           "descFrom": "types"
         },
         {
@@ -16922,7 +16922,7 @@
         "JsonObject": "Record<string, any>",
         "TabbarItem": "{ iconPath?: string; selectedIconPath?: string; text?: string; pagePath?: string; midButton?: boolean; customIcon?: boolean | string; count?: number; isDot?: boolean; width?: string | number; iconSize?: string | number; textSize?: string | number; gap?: string | number; }"
       },
-      "apiHash": "sha256:0a460c52b0309333d734c926f012555fa613f7c11d097e8627a5578e56441ce3"
+      "apiHash": "sha256:75575b4dd517c1bf57bd90ae285f50e4777ab141e7f8b22a267d04a156e19dc3"
     },
     "ux-tabs": {
       "name": "ux-tabs",

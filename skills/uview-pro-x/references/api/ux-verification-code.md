@@ -2,7 +2,7 @@
 
 # ux-verification-code API
 
-> 来源：`components/ux-verification-code`（uview-pro-x v2.1.17）
+> 来源：`components/ux-verification-code`（uview-pro-x v2.1.19）
 > API 指纹：`sha256:6592603897224ec7e6120ded52907f1d317a4ae257198977fd415ead03434136`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only verification-code`
 

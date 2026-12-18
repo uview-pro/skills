@@ -2,7 +2,7 @@
 
 # ux-input API
 
-> 来源：`components/ux-input`（uview-pro-x v2.1.17）
+> 来源：`components/ux-input`（uview-pro-x v2.1.19）
 > API 指纹：`sha256:f6fb3e452f497754b279ec715b7d8a7ba6252e48c77fd9f4da8564d8a13deb03`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only input`
 

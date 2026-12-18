@@ -2,7 +2,7 @@
 
 # ux-search API
 
-> 来源：`components/ux-search`（uview-pro-x-uts v1.2.17）
+> 来源：`components/ux-search`（uview-pro-x-uts v1.2.19）
 > API 指纹：`sha256:a0979be86c4d18a702358de7d1e3428577a434b8ad00d22c526d8e65939132bd`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only search`
 

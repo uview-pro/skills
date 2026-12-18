@@ -2,7 +2,7 @@
 
 # ux-circle-progress API
 
-> 来源：`components/ux-circle-progress`（uview-pro-x-uts v1.2.17）
+> 来源：`components/ux-circle-progress`（uview-pro-x-uts v1.2.19）
 > API 指纹：`sha256:bef074337446cb80e3a91c402b200fa6e6bf8d9dcfd1a97171c2c553c8a00dc6`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x-uts 路径> --only circle-progress`
 
